@@ -11,15 +11,16 @@ A web app that works well on phones, where a person (or a couple) designs their 
 The chain is the product. Habit trackers stop at the habit and goal trackers stop at the number. This app links them:
 
 ```
-Life vision → Life areas (+ identity line) → Yearly goal (WIG) per area
-            → Lag measure (progress bar) → Daily lead actions (check-ins)
+Lifetime goals → This year's vision → Life areas (+ identity line)
+  → Yearly goal (WIG) per area → Lag measure (progress bar)
+  → Daily lead actions (check-ins)
 ```
 
 It combines the 4 Disciplines of Execution (WIG, lag and lead measures, scoreboard, weekly cadence) with Atomic Habits and Tiny Habits (identity, tiny anchored actions, never miss twice, 1% better).
 
 ## 2. Principles
 
-1. **Plan top-down, act bottom-up.** Onboarding goes from vision to today's step. Daily use goes from today's step up to the dashboard.
+1. **Plan top-down, act bottom-up.** Onboarding goes from lifetime goals to today's step. Daily use goes from today's step up to the dashboard.
 2. **Only compare with your past self.** No leaderboards between people. Couples see contributions side by side, never ranked.
 3. **One miss is fine, never miss twice.** No streaks, no resets, no red. One miss is a grey dot. The next day brings one gentle reminder with the 2-minute version.
 4. **Tiny by design.** Every lead action has a normal version and a 2-minute floor version, and is anchored to an existing moment ("After X, I will Y").
@@ -44,9 +45,11 @@ Version 1 supports exactly two people per couple. Groups and friends are out of 
 |---|---|---|
 | User | id, name, email, timezone, couple_id? | Timezone drives "today" and reminder times. |
 | Couple | id, member_ids (2), shared_vision, invite_code, created_at | Created by invite link. Either member can leave; shared items then become copies for each. |
+| Life design | id, owner (user or couple), method (ikigai, odyssey, eighty, none), answers{}, updated_at | The raw answers to the chosen exercise. Kept across years. |
+| Lifetime goal | id, owner, text, area_ids[], status (active, achieved, retired), created_at | 3 to 5 per person (couples can add shared ones). Rarely change; revisited each January. |
 | Plan (year) | id, owner (user or couple), year, vision, why_note | One per user per year, plus one shared plan per couple. |
 | Life area | id, plan_id, name, identity_line, sharing, rating_history[] | Defaults: Health, Money, Work, Relationships, Growth, Fun. Max 7 active. Rating 1 to 10, taken at onboarding and every quarter. |
-| WIG (yearly goal) | id, area_id, title, from_value, to_value, unit, deadline, obstacle, if_then_plan | One active WIG per area. Written as "from X to Y by when". |
+| WIG (yearly goal) | id, area_id, lifetime_goal_id?, title, from_value, to_value, unit, deadline, obstacle, if_then_plan | One active WIG per area. Written as "from X to Y by when". Linked to the lifetime goal it moves. |
 | Lag measure | id, wig_id, unit, start_value, target_value, current_value, milestones[], entries[] | Entries are dated values, each with the user who added it. Current value is the sum or latest, depending on type. |
 | Lead action | id, wig_id, anchor ("After…"), action, floor_version, schedule, owner (me / partner / both), lag_increment?, status (active, paused, archived), created_at | lag_increment lets a check-in add to the lag (e.g. +5 €). |
 | Check-in | id, lead_id, user_id, date, result (full, floor, skipped), value?, created_at | Missing days are not stored; they are derived. |
@@ -63,18 +66,24 @@ Version 1 supports exactly two people per couple. Groups and friends are out of 
 
 All six are in the prototype. Navigation: bottom bar with **Today**, **Progress** and **Us** (Us only in couple mode).
 
-### 5.1 Onboarding (about 10 minutes)
+### 5.1 Onboarding (about 15 minutes)
 
 1. Welcome: solo or with a partner.
-2. Life vision: "What do you want this year to feel like?" plus an optional "Why this matters".
-3. Life areas: pick up to 7 from the defaults (rename, add, drop), rate each 1 to 10.
-4. Identity line per area: "I am someone who…" / "We are…". In couple mode, choose the sharing level.
-5. Yearly goal per area in "from X to Y by when" form, with a live preview of its bar.
-6. Lead action per goal, with the **tiny check** (section 6.6) and an offer to split it. Pick the owner in couple mode.
-7. Obstacle and if-then plan (WOOP).
-8. Summary showing the whole chain, then the dashboard.
+2. **Lifetime goals, part 1: a life-design exercise.** "What do you want your life to add up to?" The user picks one guided method:
+   - **Ikigai:** four prompts (what I love, what I'm good at, what the world needs, what I can be paid for). The overlap is the direction.
+   - **Three possible lives** (Odyssey plans, from Designing Your Life): sketch three versions of the next five years: the path I'm on, if that path disappeared, and if money and opinions didn't matter.
+   - **My 80th birthday:** what would you love people to say about you, and what would you regret not having done?
+   Answers are pre-filled with examples the user overwrites, and the step can be skipped and done later.
+3. **Lifetime goals, part 2:** turn the answers into 3 to 5 lifetime goals, each tagged with the life areas it touches. These rarely change and are revisited each January.
+4. This year's vision: "What would this year need to be, to move you toward those goals?" plus an optional "Why this matters".
+5. Life areas: pick up to 7 from the defaults (rename, add, drop), rate each 1 to 10.
+6. Identity line per area: "I am someone who…" / "We are…". In couple mode, choose the sharing level.
+7. Yearly goal per area in "from X to Y by when" form, with a live preview of its bar. The app suggests which lifetime goal it moves (from the area tags).
+8. Lead action per goal, with the **tiny check** (section 6.6) and an offer to split it. Pick the owner in couple mode.
+9. Obstacle and if-then plan (WOOP).
+10. Summary showing the whole chain, from lifetime goal to today's step, then the dashboard.
 
-A user can finish with just one area and add the rest later. Steps 4 to 7 repeat per area, with a "do the rest later" exit.
+A user can finish with just one area and add the rest later. Steps 6 to 9 repeat per area, with a "do the rest later" exit.
 
 ### 5.2 Progress dashboard ("How am I tracking?")
 
@@ -84,7 +93,7 @@ A user can finish with just one area and add the rest later. Steps 4 to 7 repeat
 
 ### 5.3 Life area page
 
-- Header: area name, identity line, why note.
+- Header: area name, identity line, why note, and the lifetime goal this area's WIG moves.
 - Goal card: big number, lag bar (split by partner for joint goals), pace tick, milestones, next milestone and distance to it, "add an entry" for the lag.
 - Daily steps: each lead with its anchor recipe, owner, schedule, floor version, "Mark done" and "Did the 2-min version", and a 30-day consistency bar. Partner-owned steps show who did them and a Cheer button.
 - Last 4 weeks: dot grid per lead. Filled = done, outlined = skipped (planned rest), grey = missed. No streak counters.
@@ -148,7 +157,7 @@ If 1 or 2 fails, offer a split: an anchored normal version plus a floor version.
 
 ### 6.7 Fresh starts
 
-Weekly review on Sunday (user can choose Monday). A monthly nudge on the 1st. A yearly redesign in January, which copies areas and identity lines into the new year.
+Weekly review on Sunday (user can choose Monday). A monthly nudge on the 1st. A yearly redesign in January: revisit the lifetime goals (and optionally redo the exercise), then copy areas and identity lines into the new year.
 
 ## 7. Notifications
 
