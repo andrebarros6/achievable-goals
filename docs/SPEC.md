@@ -88,6 +88,8 @@ A user can finish with just one area and add the rest later. Steps 6 to 9 repeat
 ### 5.2 Progress dashboard ("How am I tracking?")
 
 - "Today" card: steps left today, links to the check-in.
+- **Alignment score** (0 to 100): one number for how well daily steps serve the lifetime goals, compared with last month, with a bar per lifetime goal and a prompt for any lifetime goal that has no step this year. See 6.8.
+- **Life balance spider chart**: the 6 life areas on a radar chart, using the 1 to 10 self-ratings. The current ratings are a filled shape, and the comparison is a dashed outline. A toggle switches the comparison between "a year ago" (year over year) and "January" (start of this year). Below it, a small table of each area's rating and change, so nothing relies on the chart alone. See 6.9.
 - Filter: Mine / Ours / All.
 - One card per area: name, sharing tag, WIG, lag bar with numbers ("1,200 € of 3,000 € · 40%"), pace tick and label ("Ahead of pace", "On pace", "2 weeks behind pace"), and a "you vs. past you" line (this month's consistency vs. last month's).
 
@@ -155,6 +157,16 @@ After 66 days, or 80% consistency over 4 weeks, suggest a slightly bigger versio
 
 If 1 or 2 fails, offer a split: an anchored normal version plus a floor version. Version 1 uses a library of templates per area. Suggestions written by an AI model are a possible later addition.
 
+### 6.8 Alignment score
+
+For each active lifetime goal, take the 30-day consistency of all lead actions that roll up to it (lead → WIG → lifetime goal). A lifetime goal with no active lead counts as 0. The score is the average across lifetime goals, rounded to a whole number. The user can mark a lifetime goal as "resting this year", which removes it from the average. Leads not linked to any lifetime goal don't change the score but are listed as "not linked" so the user can connect them. Shown only against the user's own previous month, never against other people.
+
+Example: four lifetime goals at 87%, 73%, 63% and one with no step gives (87 + 73 + 63 + 0) / 4 = 56.
+
+### 6.9 Life balance chart
+
+Uses the life-area self-ratings (1 to 10) taken at onboarding and each quarter. The chart shows the 6 default areas (or the user's own areas, 3 to 8 axes). It compares the latest rating with the same quarter a year earlier, or with January. In a user's first year, "a year ago" falls back to the onboarding ratings. In couple mode each partner has their own chart. A shared chart for joint areas is a later idea.
+
 ### 6.7 Fresh starts
 
 Weekly review on Sunday (user can choose Monday). A monthly nudge on the 1st. A yearly redesign in January: revisit the lifetime goals (and optionally redo the exercise), then copy areas and identity lines into the new year.
@@ -185,7 +197,7 @@ Weekly review on Sunday (user can choose Monday). A monthly nudge on the 1st. A 
 - Works offline for check-ins and syncs later.
 
 **Later**
-- Quarterly life-area re-rating screen with charts (data is stored from day one).
+- A guided quarterly re-rating screen (version 1 asks for the ratings in the weekly review once a quarter and shows them in the life balance chart).
 - Auto-logging from bank or health data.
 - AI help to split actions and write identity lines.
 - Native apps, widgets, more than two people.
