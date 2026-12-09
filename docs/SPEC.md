@@ -157,6 +157,10 @@ After 66 days, or 80% consistency over 4 weeks, suggest a slightly bigger versio
 
 If 1 or 2 fails, offer a split: an anchored normal version plus a floor version. Version 1 uses a library of templates per area. Suggestions written by an AI model are a possible later addition.
 
+### 6.7 Fresh starts
+
+Weekly review on Sunday (user can choose Monday). A monthly nudge on the 1st. A yearly redesign in January: revisit the lifetime goals (and optionally redo the exercise), then copy areas and identity lines into the new year.
+
 ### 6.8 Alignment score
 
 For each active lifetime goal, take the 30-day consistency of all lead actions that roll up to it (lead → WIG → lifetime goal). A lifetime goal with no active lead counts as 0. The score is the average across lifetime goals, rounded to a whole number. The user can mark a lifetime goal as "resting this year", which removes it from the average. Leads not linked to any lifetime goal don't change the score but are listed as "not linked" so the user can connect them. Shown only against the user's own previous month, never against other people.
@@ -166,10 +170,6 @@ Example: four lifetime goals at 87%, 73%, 63% and one with no step gives (87 + 7
 ### 6.9 Life balance chart
 
 Uses the life-area self-ratings (1 to 10) taken at onboarding and each quarter. The chart shows the 6 default areas (or the user's own areas, 3 to 8 axes). It compares the latest rating with the same quarter a year earlier, or with January. In a user's first year, "a year ago" falls back to the onboarding ratings. In couple mode each partner has their own chart. A shared chart for joint areas is a later idea.
-
-### 6.7 Fresh starts
-
-Weekly review on Sunday (user can choose Monday). A monthly nudge on the 1st. A yearly redesign in January: revisit the lifetime goals (and optionally redo the exercise), then copy areas and identity lines into the new year.
 
 ## 7. Notifications
 
