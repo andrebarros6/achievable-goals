@@ -99,14 +99,14 @@ The user should know what they are getting into and what they get at the end, be
 | 1 | Life vision | Pick one life-design exercise and write freely: **Ikigai** (what I love, what I'm good at, what the world needs, what I can be paid for), **Three possible lives** (Odyssey plans: the path I'm on, if that path disappeared, if money and opinions didn't matter) or **My 80th birthday** (what would you love people to say, and what would you regret not having done). One prompt per screen. Can be revisited any time. |
 | 2 | Lifetime goals | Re-read Day 1. Turn it into 3 to 5 lifetime goals, each tagged with the areas it touches. These rarely change and are revisited each January. |
 | 3 | This year | "What would this year need to be, to move you toward those goals?" plus an optional "Why this matters". |
-| 4 | Areas | Pick up to 7 areas, rate each 1 to 10 (these ratings start the spider chart), and write an identity line per area ("I am someone who…" / "We are…"). In couple mode, choose the sharing level. |
-| 5 | Yearly goals | One goal per area in "from X to Y by when" form, with a live preview of its bar and a suggested lifetime goal it moves. |
+| 4 | Areas | Pick up to 7 areas, rate each 1 to 10 (these ratings start the spider chart; the lowest-rated area is suggested first for the next days), and write an identity line per area ("I am someone who…" / "We are…"). In couple mode, choose the sharing level. |
+| 5 | Yearly goals | One goal per area in "from X to Y by when" form, with a live preview of its bar. The user's own lifetime goals and vision are shown back, word for word, with "Which of these does this goal move?" (the one tagged with this area is pre-selected, see 6.10). |
 | 6 | Daily actions | One lead action per goal, with the **tiny check** (section 6.6) and the offer to split it, the owner in couple mode, then the obstacle and if-then plan (WOOP). |
-| 7 | Review and commit | The whole chain on one screen, from lifetime goal to today's step, a final chance to change anything, then a short commitment the user writes in their own words ("This year I will… because…") and confirms. It opens the dashboard. |
+| 7 | Review and commit | The whole chain on one screen, from lifetime goal to today's step, a final chance to change anything, then a short commitment the user writes in their own words and confirms. It has two parts: "This year I will…" and "This matters to me because…". The second part is there to make the user stop and name the reason behind the plan, so it can be read again on hard days (it is shown on the dashboard and in the missed-day flow). It opens the dashboard. |
 
 A user on "Start small, deepen later" does Days 3 to 6 for one area in one sitting (no life-design exercise yet), and the dashboard shows a gentle "Finish designing your year" card until the journey is done. Their lifetime goals start empty, so the Alignment score is shown as "not set yet" rather than 0.
 
-**Couple mode.** Each partner does Days 1 and 2 alone and privately, at their own pace. Day 3 has a "Compare together" step once both are done: the two lifetime-goal lists side by side, then the shared vision is written together. Days 4 to 7 are done together for shared areas and alone for private ones. If one partner is ahead, the app says so kindly ("Ana is on Day 2, you can carry on with your private areas").
+**Couple mode.** Each partner does Days 1 and 2 alone and privately, at their own pace. Day 3 has a "Look for matches together" step once both are done: the two lifetime-goal lists side by side, with the prompt "Look for matches, or areas you'd both like to commit to." The couple taps "This one is ours too" on any goal they share, and the app can point out areas both partners tagged ("You both have goals in Money and Fun"). The app never decides that two goals match: it only counts the couple's own taps and tags (see 6.10). Then the shared vision is written together. Days 4 to 7 are done together for shared areas and alone for private ones. If one partner is ahead, the app says so kindly ("Your partner is on Day 2, you can carry on with your private areas").
 
 **Daily journey email.** During the journey, one email a day at a time the user picks (default: their reflection-habit anchor time). It names today's stage and shows its first question as a teaser ("Day 3 · This year. What would 2027 need to be, to move you toward your lifetime goals?"), with one button that deep-links straight into that stage, already signed in on that device or after a magic link. It also shows the path of 7 stages (done, today, ahead) and, on some days, one compounding line. The email is the cue for the reflection habit, so it is an invitation, not a nag: no "you haven't…" copy, and on the day after a miss it offers the 2-minute version instead. One-tap "Pause the emails for a few days" and unsubscribe links in every email. Web push can carry the same message for users who prefer it. After 3 days without progress, the email offers to switch to "Start small, deepen later". The emails stop after Day 7, and nothing is lost when someone pauses.
 
@@ -195,6 +195,19 @@ Example: four lifetime goals at 87%, 73%, 63% and one with no step gives (87 + 7
 ### 6.9 Life balance chart
 
 Uses the life-area self-ratings (1 to 10) taken at onboarding and each quarter. The chart shows the 6 default areas (or the user's own areas, 3 to 8 axes). It compares the latest rating with the same quarter a year earlier, or with January. In a user's first year, "a year ago" falls back to the onboarding ratings. In couple mode each partner has their own chart. A shared chart for joint areas is a later idea.
+
+### 6.10 Suggestions without AI
+
+Version 1 never reads or interprets what users write, and uses no AI model. Every suggestion comes from what the user chose (tags, ratings, links, taps) or from a fixed library, and free text is only ever shown back to its author as written.
+
+- **Echo, don't interpret.** Earlier answers are shown back word for word where they help: yesterday's answers at the start of each day, and the lifetime goals and vision on the yearly-goals step with "Which of these does this goal move?".
+- **Ratings.** Areas are offered in order of their rating, lowest first ("Health is your 4 out of 10. Start here?"). The user can reorder.
+- **Tags.** A lifetime goal tagged with an area is pre-selected as the one that area's yearly goal moves. The user can change it.
+- **Gaps.** A lifetime goal with no yearly goal linked gets a gentle prompt ("'See the world' has no yearly goal yet. Leave it resting this year, or add one?"). Same for an area with no daily step.
+- **Couples.** Areas that both partners tagged are pointed out ("You both have goals in Money and Fun"). Shared lifetime goals are only the ones the couple marks with "This one is ours too". The app never claims two goals match.
+- **Template library.** A fixed set of example goals, tiny habits and if-then plans per area, shown on "Show an example" and picked by area and type, not by what the user wrote.
+
+AI help (suggesting splits, spotting matching goals, writing identity lines) stays a possible later addition, opt-in and clearly labelled.
 
 ## 7. Notifications
 
