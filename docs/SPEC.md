@@ -108,7 +108,7 @@ A user on "Start small, deepen later" does Days 3 to 6 for one area in one sitti
 
 **Couple mode.** Each partner does Days 1 and 2 alone and privately, at their own pace. Day 3 has a "Compare together" step once both are done: the two lifetime-goal lists side by side, then the shared vision is written together. Days 4 to 7 are done together for shared areas and alone for private ones. If one partner is ahead, the app says so kindly ("Ana is on Day 2, you can carry on with your private areas").
 
-**Reminders during the journey.** They follow the reflection habit's rules in section 7: no nudge on a day after a done day, one gentle reminder at the anchor time on the day after a miss ("Just the 2-minute version today? Read yesterday's answers and add one line"). After 3 days without progress, one message offers to switch to "Start small, deepen later". Nothing is lost when someone pauses.
+**Daily journey email.** During the journey, one email a day at a time the user picks (default: their reflection-habit anchor time). It names today's stage and shows its first question as a teaser ("Day 3 · This year. What would 2027 need to be, to move you toward your lifetime goals?"), with one button that deep-links straight into that stage, already signed in on that device or after a magic link. It also shows the path of 7 stages (done, today, ahead) and, on some days, one compounding line. The email is the cue for the reflection habit, so it is an invitation, not a nag: no "you haven't…" copy, and on the day after a miss it offers the 2-minute version instead. One-tap "Pause the emails for a few days" and unsubscribe links in every email. Web push can carry the same message for users who prefer it. After 3 days without progress, the email offers to switch to "Start small, deepen later". The emails stop after Day 7, and nothing is lost when someone pauses.
 
 ### 5.2 Progress dashboard ("How am I tracking?")
 
@@ -200,6 +200,7 @@ Uses the life-area self-ratings (1 to 10) taken at onboarding and each quarter. 
 
 - Web push for the installed web app (home-screen install on iPhone is required for push on iOS), with email as a fallback.
 - At most one reminder per lead per day, only on the day after a miss, at the anchor time the user set.
+- During the onboarding journey only: one daily journey email at the user's chosen time (see 5.1), which can be paused or turned off from the email itself.
 - A weekly review reminder.
 - Cheers from a partner.
 - Never from the partner as a nudge. Partners can cheer, not remind.
