@@ -36,7 +36,7 @@ It combines the 4 Disciplines of Execution (WIG, lag and lead measures, scoreboa
 | Solo | One person | Everything is personal. No "Us" tab. |
 | Couple | Two people linked by invite | Each keeps private areas. Areas and goals can also be shared (see 4.2). Adds the "Us" tab. |
 
-Version 1 supports exactly two people per couple. Groups and friends are out of scope.
+Version 1 supports exactly two people per couple. Groups of friends (Circles) are planned for version 2, see section 12.
 
 ## 4. Core objects
 
@@ -117,6 +117,7 @@ A user on "Start small, deepen later" does Days 3 to 6 for one area in one sitti
 - "Today" card: steps left today, links to the check-in.
 - **Alignment score** (0 to 100): one number for how well daily steps serve the lifetime goals, compared with last month, with a bar per lifetime goal and a prompt for any lifetime goal that has no step this year. See 6.8.
 - **Life balance spider chart**: the 6 life areas on a radar chart, using the 1 to 10 self-ratings. The current ratings are a filled shape, and the comparison is a dashed outline. A toggle switches the comparison between "a year ago" (year over year) and "January" (start of this year). Below it, a small table of each area's rating and change, so nothing relies on the chart alone. See 6.9.
+- **Your year** card: a small preview of the year path (6.11) with this year's votes cast, linking to the Your year screen (5.7).
 - Filter: Mine / Ours / All.
 - One card per area: name, sharing tag, WIG, lag bar with numbers ("1,200 € of 3,000 € · 40%"), pace tick and label ("Ahead of pace", "On pace", "2 weeks behind pace"), and a "you vs. past you" line (this month's consistency vs. last month's).
 
@@ -146,6 +147,15 @@ See the rules in 6.1. The screen shows the notification text, the dots (nothing 
 - "Today together": the partner's visible check-ins, with Cheer.
 - Weekly check-in: look at the shared bars, celebrate one win each, adjust one step, ask whether the split still works.
 - Note on what stays private.
+
+### 5.7 Your year (rewards for yourself)
+
+Opened from the dashboard's "Your year" card. It holds everything in 6.11:
+
+- The **year path**, full size, with this year's votes cast and the milestones reached so far.
+- The latest **monthly recap** ("March vs February"), with earlier recaps below.
+- **Badges** earned this year, and the next one within reach ("3 more 2-minute versions to Small wins x10").
+- In December and January, a card that opens **Your compound year**.
 
 ## 6. Rules behind the screens
 
@@ -211,6 +221,50 @@ Version 1 never reads or interprets what users write, and uses no AI model. Ever
 
 AI help (suggesting splits, spotting matching goals, writing identity lines) stays a possible later addition, opt-in and clearly labelled.
 
+### 6.11 Rewards for yourself (version 1)
+
+The game is against your past self only. Rewards go to showing up, starting small and coming back, never to long unbroken runs. Nothing is ever lost or reset, and nothing is compared with other people. Like everything else in version 1, all of it is worked out from check-ins, numbers and choices, never from what the user writes, and it uses no AI.
+
+**Votes cast.** Every check-in, full or 2-minute version, is a vote for the person the user wants to become (the identity lines). The year's vote count only ever goes up. It is the main number on the Your year screen ("418 votes cast this year").
+
+**The year path.** The year is drawn as one winding path from January to December. Each vote adds a step to it, so the path visibly grows through the year. Lag milestones (6.4) appear as landmarks along it, and the reflective journey is the first landmark. A missed day adds nothing and leaves no gap or mark, so a slow week only means a shorter stretch. Planned rest days show as a small bench. A couple's shared areas add to both partners' paths. The first version uses one calm visual (a path); a garden or other themes are a later idea.
+
+**Monthly recap ("you vs past you").** On the 1st of each month, a short card compares the month just ended with the one before it, and only with it:
+
+- votes cast, and consistency per area (6.2), for example "Money: 26 of 30 days, up from 21"
+- lag progress made in the month ("+400 € toward the emergency fund") and milestones reached
+- comebacks: how often the user checked in the day after a miss
+- one gentle observation from the data, from a fixed set of templates, such as "Most of your votes came after lunch" or "The 2-minute version saved 6 days this month"
+
+If a month was lower than the one before, the recap leads with what did happen, never with the drop ("You cast 48 votes in a hard month. Want to make one step smaller?").
+
+**Badges.** Earned once, never lost, shown with the date earned. No badge counts unbroken days. The version 1 set:
+
+| Badge | Earned when |
+|---|---|
+| Designed my year | The 7-day journey is complete. |
+| First vote | The first check-in on a real daily step. |
+| Small wins x10, x50 | 10 or 50 check-ins done with the 2-minute version. |
+| Came back x5, x25 | 5 or 25 check-ins on the day after a miss. |
+| Never missed twice | A full calendar month in which no step was missed two days in a row. |
+| Votes x100, x500, x1,000 | 100, 500 or 1,000 votes cast in the year. |
+| Milestone | Each lag milestone reached (one badge per goal, with a count). |
+| Grown | A step was made bigger through 6.5 (1% better). |
+| Fresh start | A step was restarted after a pause of 7 days or more. |
+
+**Your compound year.** In the last week of December and at the start of the January redesign, a short story of the year in 6 to 8 cards, filled from the user's own numbers with fixed templates:
+
+1. Votes cast this year, with the line "Small actions, done most days, add up."
+2. The year path, start to finish, with its landmarks.
+3. Each yearly goal from its real start to where it ended ("400 € to 2,850 €").
+4. The life-balance spider chart, January vs now.
+5. Comebacks and 2-minute versions ("You came back 31 times after a miss").
+6. The badges earned.
+7. The commitment's "This matters to me because…" line, shown back word for word.
+8. "Ready to design next year?", which opens the January redesign (6.7).
+
+The 1% idea is used as a message ("1% better a day is about 37 times better after a year"), never as a number worked out from the user's data, so the app never claims a made-up "you are 12x better".
+
 ## 7. Notifications
 
 - Web push for the installed web app (home-screen install on iPhone is required for push on iOS), with email as a fallback.
@@ -234,7 +288,8 @@ AI help (suggesting splits, spotting matching goals, writing identity lines) sta
 
 **In version 1**
 - Accounts, solo and couple mode with invite link.
-- Onboarding, dashboard, area pages, Today check-in, missed-day flow, Us view, weekly review.
+- Onboarding, dashboard, area pages, Today check-in, missed-day flow, Us view, weekly review, Your year screen.
+- Rewards for yourself (6.11): votes cast, year path, monthly recap, badges, Your compound year.
 - Number and yes/no lag measures, manual entries, lead check-ins that add to the lag.
 - Rules in section 6, web push and email reminders.
 - Works offline for check-ins and syncs later.
@@ -243,6 +298,8 @@ AI help (suggesting splits, spotting matching goals, writing identity lines) sta
 - A guided quarterly re-rating screen (version 1 asks for the ratings in the weekly review once a quarter and shows them in the life balance chart).
 - Auto-logging from bank or health data.
 - AI help to split actions and write identity lines.
+- Circles, groups of friends who support each other (version 2, see section 12).
+- More themes for the year path, such as a garden.
 - Native apps, widgets, more than two people.
 
 ## 10. Success measures (for us, not shown to users)
@@ -260,3 +317,24 @@ AI help (suggesting splits, spotting matching goals, writing identity lines) sta
 3. When a couple splits, who keeps the joint goals' history?
 4. Which language first: English only, or English and Portuguese?
 5. Should the next journey day be locked until the next morning, or only suggested? The current draft suggests waiting but allows opening early.
+
+## 12. Version 2: Circles (friend support groups)
+
+Not in version 1. This section is here so version 1 decisions don't block it later.
+
+**What it is.** A Circle is a small private group of 3 to 8 people who trust each other. Each member works on their own plan. The Circle is there to share visions, cheer each other on, and keep going together. It is support, never competition.
+
+**Rules**
+
+- **Private by default, shared by choice.** Each member picks what the Circle sees: their year in a sentence, one or more areas, milestones, or only "showed up today". Nothing else is visible. These are the same sharing levels as 4.2, with a new "Circle" option per area.
+- **Cheers, not scores.** Members cheer check-ins and milestones. There is no ranking, no leaderboard and no per-person totals side by side. The only group number is a shared count of showing up ("The circle cast 142 votes this week").
+- **Weekly circle moment.** On the weekly review day, each member is invited to share one win and one thing they'd like help with. Answering is optional.
+- **Never miss twice, together.** If a member misses two days in a row on a step they share, the other members may get a quiet suggestion to send a kind word, from a set of supportive messages. It is never shown as a failure and the member can turn it off.
+- **Shared rituals.** An optional Circle challenge, such as "everyone does their 2-minute version on Monday", with one bar the whole Circle fills together.
+- **Celebrations.** When a member reaches a milestone they share, the Circle sees a small celebration and can cheer it.
+- **Leaving.** Anyone can leave at any time, and their shared items disappear from the Circle.
+
+**Model sketch.** Circle (id, name, member_ids, created_by, invite_code); CircleShare (circle_id, user_id, what: vision, area, milestones or showed_up); CircleChallenge (circle_id, title, dates, target_votes). Cheers reuse the Cheer object.
+
+**Open questions for version 2.** How members are invited and removed, whether a person can be in more than one Circle, and how Circles work alongside couple mode.
+
