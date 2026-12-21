@@ -21,12 +21,13 @@ It combines the 4 Disciplines of Execution (WIG, lag and lead measures, scoreboa
 ## 2. Principles
 
 1. **Plan top-down, act bottom-up.** Onboarding goes from lifetime goals to today's step. Daily use goes from today's step up to the dashboard.
-2. **Only compare with your past self.** No leaderboards between people. Couples see contributions side by side, never ranked.
-3. **One miss is fine, never miss twice.** No streaks, no resets, no red. One miss is a grey dot. The next day brings one gentle reminder with the 2-minute version.
-4. **Tiny by design.** Every lead action has a normal version and a 2-minute floor version, and is anchored to an existing moment ("After X, I will Y").
-5. **Real progress from the real start.** Bars start from the true baseline, and long goals get milestones so a finish line is always close.
-6. **Kind copy.** The app sounds like a supportive friend. A missed step is a design problem, not a personal failing.
-7. **Private by default.** Every area and goal is private unless the user shares it.
+2. **Reflect slowly, act simply.** The first plan is worth a few hours of thought, spread over a week. After that, daily use takes a few minutes.
+3. **Only compare with your past self.** No leaderboards between people. Couples see contributions side by side, never ranked.
+4. **One miss is fine, never miss twice.** No streaks, no resets, no red. One miss is a grey dot. The next day brings one gentle reminder with the 2-minute version.
+5. **Tiny by design.** Every lead action has a normal version and a 2-minute floor version, and is anchored to an existing moment ("After X, I will Y").
+6. **Real progress from the real start.** Bars start from the true baseline, and long goals get milestones so a finish line is always close.
+7. **Kind copy.** The app sounds like a supportive friend. A missed step is a design problem, not a personal failing.
+8. **Private by default.** Every area and goal is private unless the user shares it.
 
 ## 3. Users and modes
 
@@ -45,7 +46,8 @@ Version 1 supports exactly two people per couple. Groups and friends are out of 
 |---|---|---|
 | User | id, name, email, timezone, couple_id? | Timezone drives "today" and reminder times. |
 | Couple | id, member_ids (2), shared_vision, invite_code, created_at | Created by invite link. Either member can leave; shared items then become copies for each. |
-| Life design | id, owner (user or couple), method (ikigai, odyssey, eighty, none), answers{}, updated_at | The raw answers to the chosen exercise. Kept across years. |
+| Life design | id, owner (user or couple), method (ikigai, odyssey, eighty, none), answers{}, updated_at | The raw answers to the chosen exercise. Kept across years. Each partner has their own. |
+| Journey | id, user_id, pace (deep, start_small), current_day (1 to 7), days_done[], parked_questions[], commitment_text?, committed_at? | Tracks the "Design your year" onboarding. Answers are saved as drafts on their own objects, so pausing loses nothing. |
 | Lifetime goal | id, owner, text, area_ids[], status (active, achieved, retired), created_at | 3 to 5 per person (couples can add shared ones). Rarely change; revisited each January. |
 | Plan (year) | id, owner (user or couple), year, vision, why_note | One per user per year, plus one shared plan per couple. |
 | Life area | id, plan_id, name, identity_line, sharing, rating_history[] | Defaults: Health, Money, Work, Relationships, Growth, Fun. Max 7 active. Rating 1 to 10, taken at onboarding and every quarter. |
@@ -66,24 +68,47 @@ Version 1 supports exactly two people per couple. Groups and friends are out of 
 
 All six are in the prototype. Navigation: bottom bar with **Today**, **Progress** and **Us** (Us only in couple mode).
 
-### 5.1 Onboarding (about 15 minutes)
+### 5.1 Onboarding: "Design your year", a reflective journey
 
-1. Welcome: solo or with a partner.
-2. **Lifetime goals, part 1: a life-design exercise.** "What do you want your life to add up to?" The user picks one guided method:
-   - **Ikigai:** four prompts (what I love, what I'm good at, what the world needs, what I can be paid for). The overlap is the direction.
-   - **Three possible lives** (Odyssey plans, from Designing Your Life): sketch three versions of the next five years: the path I'm on, if that path disappeared, and if money and opinions didn't matter.
-   - **My 80th birthday:** what would you love people to say about you, and what would you regret not having done?
-   Answers are pre-filled with examples the user overwrites, and the step can be skipped and done later.
-3. **Lifetime goals, part 2:** turn the answers into 3 to 5 lifetime goals, each tagged with the life areas it touches. These rarely change and are revisited each January.
-4. This year's vision: "What would this year need to be, to move you toward those goals?" plus an optional "Why this matters".
-5. Life areas: pick up to 7 from the defaults (rename, add, drop), rate each 1 to 10.
-6. Identity line per area: "I am someone who…" / "We are…". In couple mode, choose the sharing level.
-7. Yearly goal per area in "from X to Y by when" form, with a live preview of its bar. The app suggests which lifetime goal it moves (from the area tags).
-8. Lead action per goal, with the **tiny check** (section 6.6) and an offer to split it. Pick the owner in couple mode.
-9. Obstacle and if-then plan (WOOP).
-10. Summary showing the whole chain, from lifetime goal to today's step, then the dashboard.
+The first setup is meant to be slow. Deciding where you want your life to go, what this year is for and which small actions will get you there takes real thought, usually a few hours. Daily use afterwards is the simple part. The onboarding is built so that depth never needs one long sitting: **each step is small, the whole is deep.**
 
-A user can finish with just one area and add the rest later. Steps 6 to 9 repeat per area, with a "do the rest later" exit.
+**Design rules for the journey**
+
+- **Be honest about the time.** Say up front that it takes about 3 to 4 hours, spread over a week, and that this is the point.
+- **One question per screen.** Short screens, a calm journal feel, no countdowns and no rush-style progress bar. A quiet "Day 2 of 7" is enough.
+- **Blank pages, examples on request.** Fields start empty. A "Show an example" link reveals one, so people think before they edit.
+- **Let ideas settle.** Every day can be saved and resumed. "Sleep on it" parks a question and brings it back the next day. The next day opens the following morning (it can be opened early, but the app suggests waiting).
+- **Something useful from day one.** The user starts one tiny habit on the first visit (coming back to reflect), so there is momentum while the plan is still being written.
+- **Progress as a path, not a percentage.** The journey shows its 7 stages as a calm path: done, today, and ahead. No percentage, no countdown, no "x days left".
+- **Re-read before moving on.** Each day starts by showing the previous day's answers, with a chance to change them.
+
+**Before the journey: "Preview before you commit"** (first visit, about 3 minutes)
+
+The user should know what they are getting into and what they get at the end, before they give it hours.
+
+1. **Welcome.** The promise in one line: small actions, done most days, add up. Uses the compounding messages: "Compound interest is the eighth wonder of the world. Habits compound too." and "1% better each day is about 37 times better after a year (1.01^365 ≈ 37.8)."
+2. **What you'll have at the end.** A sample, filled-in dashboard (clearly labelled "Example"): the Alignment score, the life-balance spider chart (now vs. January), and one goal bar ("1,200 € of 3,000 €").
+3. **How it works.** An example chain from life vision to today's step ("Raise a family in a calm, secure home → calm about money this year → emergency fund from 400 € to 3,000 € → after lunch, move 5 € to savings"), and the three phases: **Reflect** (one week, at your pace), **Commit** (review the whole plan and sign it), **Act** (a few minutes a day).
+4. **Time and pace.** "About 3 to 4 hours, over 7 days, 20 to 40 minutes a day." The user picks a pace: **Reflect deeply** (the 7-day journey, recommended) or **Start small, deepen later** (one area now, the rest of the journey offered again in the weekly review). Solo or with a partner.
+5. **Your first tiny habit: come back to reflect.** The journey's own habit is the first lead action: "After my morning coffee, open today's reflection" (the user picks the anchor and time). Its 2-minute floor version is "read yesterday's answers and add one line". It is checked in on Today like any lead, so the user practises the daily habit loop (anchor, tiny action, check-in) during the journey itself. It follows the usual rules: a missed day is a grey dot, the next day brings one gentle reminder with the floor version, and nothing resets. It retires automatically after Day 7, when the real daily actions take over.
+
+**The journey: 7 days** (each 20 to 40 minutes; a journey home shows the path of 7 stages, today's reflection habit and what's done)
+
+| Day | Theme | What the user does |
+|---|---|---|
+| 1 | Life vision | Pick one life-design exercise and write freely: **Ikigai** (what I love, what I'm good at, what the world needs, what I can be paid for), **Three possible lives** (Odyssey plans: the path I'm on, if that path disappeared, if money and opinions didn't matter) or **My 80th birthday** (what would you love people to say, and what would you regret not having done). One prompt per screen. Can be revisited any time. |
+| 2 | Lifetime goals | Re-read Day 1. Turn it into 3 to 5 lifetime goals, each tagged with the areas it touches. These rarely change and are revisited each January. |
+| 3 | This year | "What would this year need to be, to move you toward those goals?" plus an optional "Why this matters". |
+| 4 | Areas | Pick up to 7 areas, rate each 1 to 10 (these ratings start the spider chart), and write an identity line per area ("I am someone who…" / "We are…"). In couple mode, choose the sharing level. |
+| 5 | Yearly goals | One goal per area in "from X to Y by when" form, with a live preview of its bar and a suggested lifetime goal it moves. |
+| 6 | Daily actions | One lead action per goal, with the **tiny check** (section 6.6) and the offer to split it, the owner in couple mode, then the obstacle and if-then plan (WOOP). |
+| 7 | Review and commit | The whole chain on one screen, from lifetime goal to today's step, a final chance to change anything, then a short commitment the user writes in their own words ("This year I will… because…") and confirms. It opens the dashboard. |
+
+A user on "Start small, deepen later" does Days 3 to 6 for one area in one sitting (no life-design exercise yet), and the dashboard shows a gentle "Finish designing your year" card until the journey is done. Their lifetime goals start empty, so the Alignment score is shown as "not set yet" rather than 0.
+
+**Couple mode.** Each partner does Days 1 and 2 alone and privately, at their own pace. Day 3 has a "Compare together" step once both are done: the two lifetime-goal lists side by side, then the shared vision is written together. Days 4 to 7 are done together for shared areas and alone for private ones. If one partner is ahead, the app says so kindly ("Ana is on Day 2, you can carry on with your private areas").
+
+**Reminders during the journey.** They follow the reflection habit's rules in section 7: no nudge on a day after a done day, one gentle reminder at the anchor time on the day after a miss ("Just the 2-minute version today? Read yesterday's answers and add one line"). After 3 days without progress, one message offers to switch to "Start small, deepen later". Nothing is lost when someone pauses.
 
 ### 5.2 Progress dashboard ("How am I tracking?")
 
@@ -159,7 +184,7 @@ If 1 or 2 fails, offer a split: an anchored normal version plus a floor version.
 
 ### 6.7 Fresh starts
 
-Weekly review on Sunday (user can choose Monday). A monthly nudge on the 1st. A yearly redesign in January: revisit the lifetime goals (and optionally redo the exercise), then copy areas and identity lines into the new year.
+Weekly review on Sunday (user can choose Monday). A monthly nudge on the 1st. A yearly redesign in January: a shorter version of the reflective journey (about 3 days: re-read last year's life design and lifetime goals, then this year, then goals and actions), copying areas and identity lines into the new year.
 
 ### 6.8 Alignment score
 
@@ -186,6 +211,8 @@ Uses the life-area self-ratings (1 to 10) taken at onboarding and each quarter. 
 - Never: "You failed", "You broke your streak", red crosses, guilt, countdowns.
 - After a miss, frame it as the step needing a better fit ("a design problem, not a you problem").
 - Show real numbers with units and the starting point counted.
+- The core message is compounding: small actions, done most days, add up. Lines the copy can use: "Compound interest is the eighth wonder of the world. Habits compound too." and "1% better each day is about 37 times better after a year." Use them in the preview, at the commitment, and on milestones, not on every screen.
+- During onboarding the tone is calm and unhurried: "Take your time", "Sleep on it", never "Almost done!".
 
 ## 9. Scope
 
@@ -204,7 +231,8 @@ Uses the life-area self-ratings (1 to 10) taken at onboarding and each quarter. 
 
 ## 10. Success measures (for us, not shown to users)
 
-- Share of users who complete onboarding with at least one area, WIG and lead.
+- Share of users who complete onboarding with at least one area, WIG and lead, and the share who complete the full 7-day journey (and in how many days).
+- Share of users who start the journey after seeing the preview.
 - Share of active users who check in on 4 or more days a week after week 4.
 - Share of single misses followed by a check-in the next day.
 - For couples: share of joint goals where both partners check in weekly.
@@ -215,3 +243,4 @@ Uses the life-area self-ratings (1 to 10) taken at onboarding and each quarter. 
 2. Should the lag bar for money goals allow negative entries (withdrawals) and how should that look kindly?
 3. When a couple splits, who keeps the joint goals' history?
 4. Which language first: English only, or English and Portuguese?
+5. Should the next journey day be locked until the next morning, or only suggested? The current draft suggests waiting but allows opening early.
