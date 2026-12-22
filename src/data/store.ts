@@ -29,11 +29,26 @@ export const subscribe = (l: () => void) => { listeners.add(l); return () => { l
 export const useStore = () => useSyncExternalStore(subscribe, getState)
 
 let saveTimer: ReturnType<typeof setTimeout> | undefined
-const writeDisk = () => {
+const writeDisk = async () => {
   clearTimeout(saveTimer)
   saveTimer = undefined
-  if (state.me) return disk.save('data:' + state.me, { rows: state.rows, outbox: [...outbox.values()] })
+  const { me } = state
+  if (!me) return
+  const last = counter
+  await disk.save('data:' + me, { rows: state.rows, outbox: [...outbox.values()] })
+  if (state.me !== me) return
+  for (const [k, c] of fresh) if (c.n <= last) fresh.delete(k)
+  writeFresh()
 }
+// IndexedDB is not finished when someone ticks a step and closes the app at once, so the newest changes
+// are also written straight to localStorage until they are safely on disk.
+type Change = Op & { row?: unknown }
+const fresh = new Map<string, Change>()
+const freshKey = () => 'fresh:' + state.me
+const writeFresh = () => {
+  try { if (fresh.size) localStorage.setItem(freshKey(), JSON.stringify([...fresh.values()])); else localStorage.removeItem(freshKey()) } catch { /* blocked or full */ }
+}
+const readFresh = (): Change[] => { try { return JSON.parse(localStorage.getItem(freshKey()) ?? '[]') } catch { return [] } }
 const persist = () => { saveTimer ??= setTimeout(writeDisk, 150) }
 
 export function put<T extends TableName>(table: T, ...rows: Tables[T][]) {
@@ -42,9 +57,10 @@ export function put<T extends TableName>(table: T, ...rows: Tables[T][]) {
   for (const r of rows) {
     const id = (r as unknown as Record<string, string>)[keyOf(table)]
     next[id] = r
-    queue({ table, id, n: ++counter })
+    queue({ table, id, n: ++counter }, r)
   }
   set({ rows: { ...state.rows, [table]: next }, waiting: outbox.size })
+  writeFresh()
   persist()
   schedule()
 }
@@ -56,10 +72,15 @@ export function del(table: TableName, ...ids: string[]) {
   const next = { ...state.rows[table] } as Record<string, unknown>
   for (const id of ids) if (next[id]) { delete next[id]; queue({ table, id, del: true, n: ++counter }) }
   set({ rows: { ...state.rows, [table]: next } as Rows, waiting: outbox.size })
+  writeFresh()
   persist()
   schedule()
 }
-const queue = (op: Op) => { if (supabase) outbox.set(op.table + '/' + op.id, op) }
+const queue = (op: Op, row?: unknown) => {
+  const k = op.table + '/' + op.id
+  fresh.set(k, { ...op, row })
+  if (supabase) outbox.set(k, op)
+}
 
 // Sync
 let timer: ReturnType<typeof setTimeout> | undefined
@@ -169,6 +190,7 @@ export function sync(fetch = true): Promise<void> {
 export async function open(me: string, seed?: () => Partial<Rows>) {
   if (state.me === me) return
   outbox = new Map()
+  fresh.clear()
   set({ me, rows: empty(), ready: false, sync: 'idle' })
   const kept = await disk.load<{ rows: Rows; outbox: Op[] }>('data:' + me)
   if (state.me !== me) return
@@ -176,6 +198,18 @@ export async function open(me: string, seed?: () => Partial<Rows>) {
     for (const o of kept.outbox) { outbox.set(o.table + '/' + o.id, o); counter = Math.max(counter, o.n) }
     set({ rows: { ...empty(), ...kept.rows }, ready: true, waiting: outbox.size })
   } else if (seed) set({ rows: { ...empty(), ...seed() }, ready: true })
+  const late = readFresh()
+  if (late.length) {
+    const rows = { ...state.rows } as Record<string, Record<string, unknown>>
+    for (const { row, ...op } of late) {
+      rows[op.table] = { ...rows[op.table] }
+      if (op.del) delete rows[op.table][op.id]
+      else rows[op.table][op.id] = row
+      queue({ ...op, n: ++counter }, row)
+    }
+    set({ rows: rows as unknown as Rows, waiting: outbox.size })
+    persist()
+  }
   if (supabase) await sync()
   else set({ ready: true })
 }
@@ -186,10 +220,13 @@ export async function close() {
   clearTimeout(saveTimer)
   saveTimer = undefined
   outbox = new Map()
+  fresh.clear()
+  writeFresh()
   set({ me: '', rows: empty(), ready: false, sync: 'idle', waiting: 0 })
   if (me) await disk.remove('data:' + me)
 }
 export async function replaceAll(rows: Partial<Rows>) {
+  fresh.clear()
   set({ rows: { ...empty(), ...rows } })
   await writeDisk()
 }

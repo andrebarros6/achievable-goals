@@ -37,6 +37,7 @@ export function Progress() {
         </div>
         <div className="stack" style={{ gap: 16 }}>
           {m.coupleMode && m.partnerId && <Seg label="Show goals" value={show} set={setShow} options={[['mine', 'Mine'], ['ours', 'Ours'], ['all', 'All']]} />}
+          <h2 className="sr">Goals by area</h2>
           {cards.map((a) => <AreaCard key={a.id} m={m} a={a} />)}
           {!m.activeAreas.length && <div className="card"><p className="s15 soft">Your areas and goals will show up here as you design your year.</p><Link className="btn small" to={m.journey?.pace === 'small' ? '/small' : '/journey'}>{m.journey?.pace === 'small' ? 'Pick an area' : 'Go to my journey'}</Link></div>}
           {m.live && <Link className="link" to="/areas">Add or change areas</Link>}

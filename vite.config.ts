@@ -1,13 +1,13 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
-import { APP_NAME } from './src/brand'
+import { APP_NAME } from './src/brand.ts'
 
 export default defineConfig({
   plugins: [
     react(),
     { name: 'app-name', transformIndexHtml: (html) => html.replaceAll('%APP_NAME%', APP_NAME) },
-    VitePWA({
+    !process.env.VITE_EMBEDDED && VitePWA({
       registerType: 'autoUpdate',
       includeAssets: ['icon.svg', 'icon-180.png'],
       workbox: { globPatterns: ['**/*.{js,css,html,svg,woff2}'], navigateFallback: '/index.html' },

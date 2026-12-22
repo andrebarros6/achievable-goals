@@ -1,9 +1,9 @@
-import { BrowserRouter, HashRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, MemoryRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { APP_NAME } from './brand'
 import { useModel } from './data/model'
-import { useSession } from './data/session'
+import { preview, useSession } from './data/session'
 import { useStore } from './data/store'
-import { DEMO } from './data/supabase'
+import { DEMO, EMBEDDED } from './data/supabase'
 import { Designed, JourneyDay, JourneyHome, Small } from './screens/Journey'
 import { Privacy } from './screens/Privacy'
 import { AreaPage, AreasPage, GoalPage, PlanPage, Progress, StepPage, YearPage } from './screens/Progress'
@@ -19,7 +19,7 @@ import { useEffect } from 'react'
 function Home() {
   const m = useModel()
   // Someone who chose their pace before making an account goes straight on.
-  const chosen = !m.journey && !DEMO && localStorage.getItem('preview') !== null && !!JSON.parse(localStorage.getItem('preview')!)?.name
+  const chosen = !m.journey && !DEMO && !!preview().name
   useEffect(() => { if (chosen) beginFromPreview(m.today) }, [chosen])
   if (chosen) return null
   if (!m.journey) return <Welcome />
@@ -66,6 +66,6 @@ function Screens() {
   )
 }
 export default function App() {
-  const Router = import.meta.env.VITE_HASH_ROUTES ? HashRouter : BrowserRouter
+  const Router = EMBEDDED ? MemoryRouter : BrowserRouter
   return <Router><Screens /><Toasts /></Router>
 }

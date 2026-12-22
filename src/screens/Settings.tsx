@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { APP_NAME } from '../brand'
 import { addDays } from '../lib/dates'
 import { patch, close, getState, replaceAll, sync } from '../data/store'
-import { DEMO, supabase } from '../data/supabase'
+import { DEMO, EMBEDDED, supabase } from '../data/supabase'
 import { sample } from '../data/demo'
 import { useModel } from '../data/model'
 import { signOut } from '../data/session'
@@ -50,8 +50,8 @@ export function Settings() {
       {m.partnerId ? <div className="card"><h2>You and {m.partnerName}</h2><p className="s14 soft">You're linked. Choose what to show in each area.</p>
         {!DEMO && <Confirm ask="Unlink from my partner" yes="Unlink" text={`You'll each keep your own copy of the areas you share, with the full history. ${m.partnerName} will no longer see anything of yours, and you won't see theirs.`} run={async () => { await sync(); if (await rpc('leave_couple')) { await sync(); toast('You’re no longer linked.') } }} />}</div> : <InviteCard m={m} />}
       <div className="card"><h2>Your plan</h2><Link className="link" to="/journey">Re-read or change my design</Link><Link className="link" to="/areas">Areas</Link></div>
-      <div className="card"><h2>Your data</h2><button className="link" onClick={download}>Download everything I wrote</button><Link className="link" to="/privacy">Privacy</Link>
-        {DEMO ? <><button className="link" onClick={() => void replaceAll(sample()).then(() => { toast('Sample data loaded.'); nav('/progress') })}>Fill the demo with sample data</button><button className="link danger" onClick={() => void close().then(() => { localStorage.clear(); location.assign('/') })}>Clear the demo</button></>
+      <div className="card"><h2>Your data</h2>{!EMBEDDED && <button className="link" onClick={download}>Download everything I wrote</button>}<Link className="link" to="/privacy">Privacy</Link>
+        {DEMO ? <><button className="link" onClick={() => void replaceAll(sample()).then(() => { toast('Sample data loaded.'); nav('/progress') })}>Fill the demo with sample data</button><button className="link danger" onClick={() => void close().then(() => { try { localStorage.clear() } catch { /* blocked */ } setTimeout(() => location.reload()) })}>Clear the demo</button></>
           : <><button className="link" onClick={() => { if (getState().waiting && !navigator.onLine) return toast('Some changes haven’t been saved online yet. Please connect first.'); void signOut() }}>Sign out</button>
             <Confirm ask="Delete my account" yes="Delete for good" text="This removes your account and everything you wrote, for good. If you share areas with a partner, they keep their own copy. You may want to download your data first." run={async () => { if (await rpc('delete_my_account')) await supabase!.auth.signOut({ scope: 'local' }) }} /></>}</div>
       <p className="s12 quiet center">{APP_NAME}{DEMO && ' · demo, saved on this device only'}</p>

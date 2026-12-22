@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -p . && vite build",
+    "build:demo": "VITE_SUPABASE_URL= VITE_SUPABASE_PUBLISHABLE_KEY= VITE_EMBEDDED=1 vite build --base ./ --outDir dist-demo",
     "preview": "vite preview --port 5173",
     "test": "vitest run tests/unit",
     "test:db": "vitest run tests/db",

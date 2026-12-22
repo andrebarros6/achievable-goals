@@ -4,7 +4,9 @@ import { APP_NAME, TAGLINE } from '../brand'
 import { startJourney } from '../data/actions'
 import { preview, setPreview, type Preview } from '../data/session'
 import { useToday } from '../data/model'
-import { getState } from '../data/store'
+import { sample } from '../data/demo'
+import { getState, replaceAll } from '../data/store'
+import { DEMO } from '../data/supabase'
 import { ANCHORS } from '../lib/templates'
 import { Chip, Field, Page } from '../ui/kit'
 import { Bar, Radar } from '../ui/charts'
@@ -39,6 +41,7 @@ export function Welcome() {
         </div>
         <p className="s14 quiet"><i>"Compound interest is the eighth wonder of the world."</i> Habits compound too.</p>
         <Link className="btn push" style={{ flex: 'none' }} to={next}>Show me what I'll get</Link>
+        {DEMO && <button className="btn alt" style={{ flex: 'none' }} onClick={() => void replaceAll(sample()).then(() => nav('/progress'))}>Look around with sample data</button>}
         <Link className="s13 quiet center" to="/privacy">Privacy</Link>
       </>}
       {step === 2 && <>
