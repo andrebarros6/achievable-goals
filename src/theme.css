@@ -1,0 +1,17 @@
+/* The whole look in one place: change these values to restyle the app. */
+:root{
+  color-scheme:light;
+  /* Text */
+  --ink:#18211E;--soft:#3F4A46;--quiet:#5A6662;--on-ink:#fff;--on-green:#fff;
+  /* Surfaces and lines */
+  --bg:#F4F5F1;--card:#fff;--line:#E1E5E0;--edge:#CBD2CC;--strong:#7F8B85;--track:#E6EAE5;--chip:#EEF1ED;
+  /* Main accent: you, done, progress */
+  --green:#2E6B57;--deep:#1F4D3E;--mint:#DCEBE3;--mint-line:#B7D3C5;--done:#F0F6F2;--floor:#7FB09C;--focus:#6FA893;
+  /* Second accent: your partner, notes */
+  --amber:#E3A15A;--on-amber:#18211E;--amber-soft:#F7E6D2;--sand:#FBF7F1;--sand-line:#EADBC6;--brown:#6B3E12;
+  /* Charts */
+  --mark:#7A8580;--path:#D9DED8;--missed:#C9D0CB;
+  /* Type and shape */
+  --display:'Space Grotesk Variable','Inter Variable',system-ui,sans-serif;--body:'Inter Variable',system-ui,-apple-system,sans-serif;
+  --r-card:16px;--r-btn:12px;--r-field:10px;
+}
