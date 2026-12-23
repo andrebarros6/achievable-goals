@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { addDays, monthEnd, nextMonday, prevMonth, weekStart } from '../../src/lib/dates'
 import { parseNum } from '../../src/lib/format'
-import { badges, comebacks, recap, reviewDue, votesOf, yearPath, type YearData } from '../../src/lib/rewards'
+import { badges, comebacks, recap, reviewDue, votesOf, type YearData } from '../../src/lib/rewards'
 import * as R from '../../src/lib/rules'
 import type { Checkin, LagEntry, Lead, LifetimeGoal, Result, Wig } from '../../src/lib/types'
 
@@ -115,12 +115,6 @@ describe('rewards', () => {
   })
   it('counts December votes toward the year they were planned for', () => {
     expect(votesOf(data('dddddd', '2027-01-10', '2026-12-28')).length).toBe(6)
-  })
-  it('grows the path only with votes', () => {
-    const a = yearPath(data('dd.d', '2027-01-06')), b = yearPath(data('dd.dd', '2027-01-06'))
-    expect(a.votes).toBe(3)
-    expect(b.grown).toBeGreaterThan(a.grown)
-    expect(b.grown).toBeLessThan(1)
   })
   it('leads a lower month with what did happen', () => {
     const r = recap(data('d'.repeat(30) + 'd...d', '2027-03-02'), '2027-02')!

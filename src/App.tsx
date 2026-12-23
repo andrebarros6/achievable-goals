@@ -6,10 +6,11 @@ import { useStore } from './data/store'
 import { DEMO, EMBEDDED } from './data/supabase'
 import { Designed, JourneyDay, JourneyHome, Small } from './screens/Journey'
 import { Privacy } from './screens/Privacy'
-import { AreaPage, AreasPage, GoalPage, PlanPage, Progress, StepPage, YearPage } from './screens/Progress'
+import { AreaPage, AreasPage, GoalPage, PlanPage, StepPage } from './screens/Areas'
 import { Settings } from './screens/Settings'
 import { Join, SignIn, useWaitingInvite } from './screens/SignIn'
-import { Missed, Today } from './screens/Today'
+import { Missed } from './screens/Missed'
+import { Sky } from './screens/Sky'
 import { EmailLink, ReviewPage, Us } from './screens/Us'
 import { Welcome } from './screens/Welcome'
 import { SyncNote, Toasts } from './ui/kit'
@@ -40,16 +41,16 @@ function Screens() {
       <Route path="/start/:step" element={<Welcome />} />
       {user ? <>
         <Route path="/" element={<Home />} />
-        <Route path="/today" element={<Today />} />
+        <Route element={<Sky />}>
+          <Route path="/today" element={null} /><Route path="/year" element={null} /><Route path="/life" element={null} />
+        </Route>
         <Route path="/missed/:id" element={<Missed />} />
-        <Route path="/progress" element={<Progress />} />
         <Route path="/area/:id" element={<AreaPage />} />
         <Route path="/goal/:id" element={<GoalPage />} />
         <Route path="/step/new/:area" element={<StepPage />} />
         <Route path="/step/:id/:grow?" element={<StepPage />} />
         <Route path="/plan/:id" element={<PlanPage />} />
         <Route path="/areas/:id?" element={<AreasPage />} />
-        <Route path="/year" element={<YearPage />} />
         <Route path="/us" element={<Us />} />
         <Route path="/review" element={<ReviewPage />} />
         <Route path="/settings" element={<Settings />} />

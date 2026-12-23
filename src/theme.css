@@ -1,17 +1,25 @@
 /* The whole look in one place: change these values to restyle the app. */
 :root{
-  color-scheme:light;
+  color-scheme:dark;
   /* Text */
-  --ink:#18211E;--soft:#3F4A46;--quiet:#5A6662;--on-ink:#fff;--on-green:#fff;
-  /* Surfaces and lines */
-  --bg:#F4F5F1;--card:#fff;--line:#E1E5E0;--edge:#CBD2CC;--strong:#7F8B85;--track:#E6EAE5;--chip:#EEF1ED;
+  --ink:#F5F8FF;--soft:#D3DCFF;--quiet:#B3C0FF;--on-ink:#050E45;
+  /* The night sky, and what lies on it */
+  --bg:#050E45;--nav:#030930;--card:#0D1B66;--line:#223A9E;--edge:#5068D8;--strong:#8093E8;--track:#223A9E;--chip:#1A2E8C;
+  /* The electric blue panel */
+  --panel:#1C47FF;--on-panel:#F5F8FF;
   /* Main accent: you, done, progress */
-  --green:#2E6B57;--deep:#1F4D3E;--mint:#DCEBE3;--mint-line:#B7D3C5;--done:#F0F6F2;--floor:#7FB09C;--focus:#6FA893;
+  --main:#4CC2FF;--on-main:#050E45;--deep:#F5F8FF;--tint:#1A2E8C;--tint-line:#5068D8;--done:#13227A;--floor:#2F7FC4;--focus:#FFD43B;
+  /* Buttons */
+  --btn:#F5F8FF;--on-btn:#050E45;--btn-hover:#FFD43B;
   /* Second accent: your partner, notes */
-  --amber:#E3A15A;--on-amber:#18211E;--amber-soft:#F7E6D2;--sand:#FBF7F1;--sand-line:#EADBC6;--brown:#6B3E12;
-  /* Charts */
-  --mark:#7A8580;--path:#D9DED8;--missed:#C9D0CB;
+  --pair:#FFD43B;--on-pair:#050E45;--pair-soft:#FFD43B;--note:#13227A;--note-line:#5068D8;--note-ink:#FFE48A;
+  /* Charts and stars */
+  --mark:#B3C0FF;--missed:#3A4FB8;--star:#F5F8FF;--dust:#B3C0FF;--unlit:#13227A;--lines:#5068D8;
+  --trail-a:#223A9E;--trail-b:#13227A;--trail-c:#1A2E8C;
+  /* One colour per lifetime goal, in order */
+  --g0:#4CC2FF;--g1:#FFD43B;--g2:#F5F8FF;--g3:#4CFFC9;--g4:#C3B0FF;--g5:#FFA45C;--gx:#B3C0FF;
   /* Type and shape */
-  --display:'Space Grotesk Variable','Inter Variable',system-ui,sans-serif;--body:'Inter Variable',system-ui,-apple-system,sans-serif;
-  --r-card:16px;--r-btn:12px;--r-field:10px;
+  --display:'Unbounded Variable','Figtree Variable',system-ui,sans-serif;--body:'Figtree Variable',system-ui,-apple-system,sans-serif;
+  --display-weight:800;--display-space:-.045em;
+  --r-card:20px;--r-btn:29px;--r-field:14px;
 }

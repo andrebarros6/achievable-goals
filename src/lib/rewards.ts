@@ -1,7 +1,7 @@
 // Rewards for yourself (6.11). Worked out from check-ins and numbers only, never from free text.
 import { addDays, dow, eachDay, minDay, monthEnd, monthName, monthOf, prevMonth, yearOf } from './dates'
 import { amount, num, plural } from './format'
-import { addScores, consistency, dotFor, isPlanned, milestoneDates, type Log } from './rules'
+import { addScores, consistency, dotFor, milestoneDates, type Log } from './rules'
 import type { Checkin, Day, LagEntry, Lead, Wig } from './types'
 
 export interface MyStep { lead: Lead; log: Log; area: string }
@@ -40,26 +40,13 @@ export function comebacks(s: MyStep, today: Day): Day[] {
   return out.sort()
 }
 
-// The year path
-export interface Mark { at: number; kind: 'journey' | 'milestone' | 'next' | 'rest'; title: string; detail: string }
-export function yearPath(d: YearData) {
-  const votes = votesOf(d)
-  let ahead = 0
-  for (const s of d.steps) for (const day of eachDay(addDays(d.today, 1), `${d.year}-12-31`)) if (isPlanned(s.lead, day)) ahead++
-  const total = Math.max(votes.length + ahead, 60)
-  const pos = (day: Day) => votes.filter((v) => v.date <= day).length / total
-  const marks: Mark[] = []
-  if (d.journeyDone) marks.push({ at: pos(d.journeyDone), kind: 'journey', title: 'Designed my year', detail: d.journeyDone })
+// Moments worth keeping
+export interface Landmark { kind: 'journey' | 'milestone'; title: string; date: Day }
+export function landmarks(d: YearData): Landmark[] {
+  const out: Landmark[] = d.journeyDone ? [{ kind: 'journey', title: 'Designed my year', date: d.journeyDone }] : []
   for (const w of d.wigs) for (const m of milestoneDates(w.wig, w.entries))
-    marks.push({ at: pos(m.date), kind: 'milestone', title: w.wig.lag_type === 'yesno' ? w.wig.title : `${w.wig.title}: ${amount(m.value, w.wig.unit)}`, detail: m.date })
-  for (const c of d.checkins) if (c.result === 'skipped' && yearOf(c.date) === d.year) marks.push({ at: pos(c.date), kind: 'rest', title: 'Rest day', detail: c.date })
-  const months: { at: number; month: string }[] = []
-  for (let i = 1; i <= 12; i++) {
-    const m = `${d.year}-${String(i).padStart(2, '0')}`
-    if (m > monthOf(d.today)) break
-    if (votes.length && m >= monthOf(votes[0].date)) months.push({ at: votes.filter((v) => v.date < m + '-01').length / total, month: m })
-  }
-  return { grown: votes.length / total, votes: votes.length, marks: marks.sort((a, b) => a.at - b.at), months }
+    out.push({ kind: 'milestone', title: w.wig.lag_type === 'yesno' ? w.wig.title : `${w.wig.title}: ${amount(m.value, w.wig.unit)}`, date: m.date })
+  return out.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0))
 }
 
 // Monthly recap, "you vs past you"

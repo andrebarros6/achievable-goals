@@ -21,11 +21,11 @@ const LINES: Record<number, string> = {
   7: 'You took the time. From here, it’s a few minutes a day.',
 }
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!)
-const p = (html: string, size = 15, color = '#3F4A46') => `<p style="margin:0 0 14px;font-size:${size}px;line-height:1.5;color:${color}">${html}</p>`
+const p = (html: string, size = 15, color = '#26305F') => `<p style="margin:0 0 14px;font-size:${size}px;line-height:1.5;color:${color}">${html}</p>`
 
 function path(stage: number) {
   const cell = (d: number) => {
-    const [bg, fg, bd] = d < stage ? ['#2E6B57', '#ffffff', '#2E6B57'] : d === stage ? ['#ffffff', '#1F4D3E', '#2E6B57'] : ['#ffffff', '#5A6662', '#CBD2CC']
+    const [bg, fg, bd] = d < stage ? ['#1C47FF', '#F5F8FF', '#1C47FF'] : d === stage ? ['#F5F8FF', '#1C47FF', '#1C47FF'] : ['#F5F8FF', '#4A5590', '#B3C0FF']
     return `<td style="padding-right:6px"><div style="width:26px;height:26px;line-height:26px;border-radius:14px;border:1px solid ${bd};background:${bg};color:${fg};font-size:12px;font-weight:bold;text-align:center">${d < stage ? '&#10003;' : d}</div></td>`
   }
   return `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 16px"><tr>${[1, 2, 3, 4, 5, 6, 7].map(cell).join('')}</tr></table>`
@@ -42,12 +42,12 @@ export function render(due: Due, app: string, url: string): Mail {
     subject = due.data.floor ? `Just two minutes today? Day ${n} is here` : `Day ${n} is ready: ${NAMES[n - 1].toLowerCase()}`
     const two = due.data.floor ? 'Just the 2-minute version today? Read your last answers and add one line. That counts.' : 'No time today? The 2-minute version counts: read your last answers and add one line.'
     words = [`Day ${n} of 7 · ${NAMES[n - 1]}`, q, two]
-    body = `<p style="margin:0 0 12px;font-size:12px;font-weight:bold;color:#5A6662;text-transform:uppercase;letter-spacing:.06em">Design your year · Day ${n} of 7</p>${path(n)}@TITLE@` +
-      p(`“${q}”`, 18, '#18211E') + '@BUTTON@' + p(two, 14)
+    body = `<p style="margin:0 0 12px;font-size:12px;font-weight:bold;color:#4A5590;text-transform:uppercase;letter-spacing:.06em">Design your year · Day ${n} of 7</p>${path(n)}@TITLE@` +
+      p(`“${q}”`, 18, '#050E45') + '@BUTTON@' + p(two, 14)
     if ((due.data.idle ?? 0) >= 4) {
       const small = 'If a week of reflection is too much right now, you can start with one area and one small step instead.'
       words.push(small, `${url}/small`)
-      body += p(`${small} <a href="${url}/small" style="color:#2E6B57">Start small</a>`, 14)
+      body += p(`${small} <a href="${url}/small" style="color:#1C47FF">Start small</a>`, 14)
     } else if (LINES[n]) { words.push(LINES[n]); body += p(`<i>${LINES[n]}</i>`, 14) }
     why = 'You get this because you’re designing your year. It stops after Day 7.'
   } else if (due.kind === 'missed') {
@@ -58,7 +58,7 @@ export function render(due: Due, app: string, url: string): Mail {
     title = twice ? 'Let’s make it easier, not harder.' : 'Rest days happen.'
     const intro = twice ? 'This hasn’t fit your days lately. That’s a design problem, not a you problem.' : 'One missed day doesn’t slow a habit down, and nothing was reset. A tiny version today is enough.'
     words = [hi + intro.charAt(0).toLowerCase() + intro.slice(1), ...steps.map((s) => `${s.anchor ? `After ${s.anchor}: ` : ''}${s.floor || s.action}`)]
-    body = '@TITLE@' + p(intro) + steps.map((s) => `<div style="margin:0 0 12px;padding:12px 14px;background:#DCEBE3;border-radius:12px;font-size:15px;line-height:1.45;color:#18211E">${s.anchor ? `<b>After ${esc(s.anchor)}</b>, ` : ''}${esc(s.floor || s.action)}</div>`).join('') + '@BUTTON@'
+    body = '@TITLE@' + p(intro) + steps.map((s) => `<div style="margin:0 0 12px;padding:12px 14px;background:#E3EAFF;border-radius:12px;font-size:15px;line-height:1.45;color:#050E45">${s.anchor ? `<b>After ${esc(s.anchor)}</b>, ` : ''}${esc(s.floor || s.action)}</div>`).join('') + '@BUTTON@'
     why = 'You get this only on the day after a missed step.'
   } else {
     link = `${url}/review`
@@ -71,10 +71,10 @@ export function render(due: Due, app: string, url: string): Mail {
     why = 'You get this once a week.'
   }
   const pause = `${url}/email?do=pause&t=${due.token}`, stop = `${url}/email?do=stop&t=${due.token}`
-  const a = 'color:#2E6B57;margin-right:16px'
-  const inner = body.replace('@TITLE@', () => `<h1 style="margin:0 0 12px;font-size:24px;line-height:1.2;color:#18211E">${title}</h1>`)
-    .replace('@BUTTON@', () => `<p style="margin:0 0 16px"><a href="${link}" style="display:block;background:#2E6B57;color:#ffffff;text-decoration:none;text-align:center;font-weight:bold;font-size:15px;padding:14px;border-radius:12px">${button}</a></p>`)
-  const html = `<!doctype html><html lang="en"><body style="margin:0;background:#F4F5F1;font-family:Inter,Arial,sans-serif;color:#18211E"><div style="max-width:480px;margin:0 auto;padding:24px 16px"><div style="background:#ffffff;border:1px solid #E1E5E0;border-radius:16px;padding:22px 20px 8px">${inner}</div><div style="padding:14px 4px;font-size:13px;line-height:1.6;color:#5A6662">${why}<br><a href="${pause}" style="${a}">Pause for 3 days</a><a href="${url}/settings" style="${a}">Change the time</a><a href="${stop}" style="${a}">Unsubscribe</a><br>${esc(app)}</div></div></body></html>`
+  const a = 'color:#F5F8FF;margin-right:16px'
+  const inner = body.replace('@TITLE@', () => `<h1 style="margin:0 0 12px;font-size:24px;line-height:1.2;color:#050E45">${title}</h1>`)
+    .replace('@BUTTON@', () => `<p style="margin:0 0 16px"><a href="${link}" style="display:block;background:#1C47FF;color:#F5F8FF;text-decoration:none;text-align:center;font-weight:bold;font-size:15px;padding:14px;border-radius:12px">${button}</a></p>`)
+  const html = `<!doctype html><html lang="en"><body style="margin:0;background:#050E45;font-family:Figtree,Arial,sans-serif;color:#050E45"><div style="max-width:480px;margin:0 auto;padding:24px 16px"><div style="background:#F5F8FF;border:1px solid #F5F8FF;border-radius:16px;padding:22px 20px 8px">${inner}</div><div style="padding:14px 4px;font-size:13px;line-height:1.6;color:#B3C0FF">${why}<br><a href="${pause}" style="${a}">Pause for 3 days</a><a href="${url}/settings" style="${a}">Change the time</a><a href="${stop}" style="${a}">Unsubscribe</a><br>${esc(app)}</div></div></body></html>`
   const text = [title, ...words, `${button}: ${link}`, '--', why, `Pause for 3 days: ${pause}`, `Unsubscribe: ${stop}`].join('\n\n')
   return { subject, html, text }
 }

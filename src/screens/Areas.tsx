@@ -3,52 +3,21 @@ import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
 import * as act from '../data/actions'
 import { ratingPair, useModel, type Model } from '../data/model'
 import { del, patch } from '../data/store'
-import { addDays, DAY_NAMES, eachDay, fullDate, longDate, monthYear, shortDate } from '../lib/dates'
+import { addDays, DAY_NAMES, eachDay, fullDate, monthYear, shortDate } from '../lib/dates'
 import { amount, num, outOf, parseNum, plural, recipe, vote, wigLine } from '../lib/format'
-import { badges, recap, recapMonths, votesOf, yearPath } from '../lib/rewards'
-import { addScores, alignment, dotFor, fraction, isPaused, last30, milestones, pace, pct, previous30, reached, readyToGrow, sortEntries } from '../lib/rules'
+import { badges, landmarks, recap, recapMonths } from '../lib/rewards'
+import { alignment, dotFor, fraction, isPaused, last30, milestones, pace, pct, reached, readyToGrow, sortEntries } from '../lib/rules'
 import type { Area, Lead, Wig } from '../lib/types'
-import { Bar, Dots, Radar, YearPath } from '../ui/charts'
-import { Chip, Field, I, Icon, Page, Seg, SyncNote, toast } from '../ui/kit'
+import { Bar, Dots, Radar } from '../ui/charts'
+import { Star } from '../ui/sky'
+import { Chip, Field, I, Icon, Page, Seg, toast } from '../ui/kit'
 import { GoalForm, IfThenForm, StepForm } from './Editors'
 import { Gap, Sharing } from './Journey'
-import { mark } from './Today'
+import { mark } from './Missed'
 
-const CARD_ROW = { flexDirection: 'row', alignItems: 'center', gap: 14 } as const
 export const who = (m: Model, a: Area) => (a.sharing === 'ours' ? 'Ours' : m.isMine(a) ? (m.coupleMode ? (a.sharing === 'cheer' ? 'Mine, shared' : 'Mine') : '') : m.partnerName)
 
-export function Progress() {
-  const m = useModel()
-  const [show, setShow] = useState<'all' | 'mine' | 'ours'>('all')
-  const left = m.todaySteps.filter((s) => !s.log.has(m.today)).length, n = m.todaySteps.length
-  const votes = votesOf(m.yearData).length
-  const cards = m.activeAreas.filter((a) => show === 'all' || (show === 'ours' ? a.sharing === 'ours' : m.isMine(a) && a.sharing !== 'ours'))
-  const got = badges(m.yearData).filter((b) => b.earned).length
-  return (
-    <Page title="Progress" nav wide>
-      <div className="stack tight"><span className="lbl">{longDate(m.today)}</span><h1>How you're tracking</h1>{(m.plan?.vision || m.couple?.shared_vision) && <p className="s15 soft">"{m.plan?.vision || m.couple?.shared_vision}"</p>}</div>
-      <SyncNote />
-      <div className="cols">
-        <div className="stack" style={{ gap: 16 }}>
-          <Link to="/today" className="card solid" style={CARD_ROW}><span className="grow stack tight"><b style={{ fontSize: 17 }}>{!n ? 'Nothing planned today' : left ? `${plural(left, 'small step')} left today` : 'All done for today'}</b>{n > 0 && <span className="s13">{n - left} of {n} done</span>}</span><Icon d={I.next} /></Link>
-          <Link to="/year" className="card" style={CARD_ROW}><YearPath small data={yearPath(m.yearData)} /><span className="grow"><b>Your year · {plural(votes, 'vote')} cast</b><br /><span className="s13 soft">{got ? `${plural(got, 'badge')} earned` : 'Every check-in is a vote'}</span></span><Icon d={I.next} /></Link>
-          <Alignment m={m} />
-          <Balance m={m} />
-        </div>
-        <div className="stack" style={{ gap: 16 }}>
-          {m.coupleMode && m.partnerId && <Seg label="Show goals" value={show} set={setShow} options={[['mine', 'Mine'], ['ours', 'Ours'], ['all', 'All']]} />}
-          <h2 className="sr">Goals by area</h2>
-          {cards.map((a) => <AreaCard key={a.id} m={m} a={a} />)}
-          {!m.activeAreas.length && <div className="card"><p className="s15 soft">Your areas and goals will show up here as you design your year.</p><Link className="btn small" to={m.journey?.pace === 'small' ? '/small' : '/journey'}>{m.journey?.pace === 'small' ? 'Pick an area' : 'Go to my journey'}</Link></div>}
-          {m.live && <Link className="link" to="/areas">Add or change areas</Link>}
-          {cards.length > 0 && <p className="s12 quiet">The dark tick on each bar is where you'd be today at a steady pace. Progress is only ever compared with your own past.</p>}
-        </div>
-      </div>
-    </Page>
-  )
-}
-
-function Alignment({ m }: { m: Model }) {
+export function Alignment({ m }: { m: Model }) {
   const now = alignment(m.goals, m.stepsForGoal, m.today), before = alignment(m.goals, m.stepsForGoal, m.today, 30)
   const loose = m.myAreas.filter((a) => { const w = m.wigOf.get(a.id); return w && !m.goalOf(w) })
   if (now.value === null || !m.live) return <div className="card"><span className="lbl">Alignment</span><p className="s15 b">Not set yet</p><p className="s14 soft">{m.goals.length ? 'It starts once your daily steps do.' : 'Name your lifetime goals and this shows how well your daily steps serve them.'}</p></div>
@@ -64,7 +33,7 @@ function Alignment({ m }: { m: Model }) {
     </div>
   )
 }
-function Balance({ m }: { m: Model }) {
+export function Balance({ m }: { m: Model }) {
   const [cmp, setCmp] = useState<'year' | 'start'>('start')
   const rated = m.areas.filter((a) => m.ratings.get(a.id)?.length && (a.active || m.isMine(a))).slice(0, 8)
   if (!rated.length) return null
@@ -84,38 +53,16 @@ function Balance({ m }: { m: Model }) {
   )
 }
 
-function AreaCard({ m, a }: { m: Model; a: Area }) {
-  const w = m.wigOf.get(a.id), tag = who(m, a), theirs = !m.canEdit(a)
-  const head = <div className="row"><h3>{a.name}</h3>{tag && <span className={'tag' + (theirs ? ' amber' : '')}>{tag}</span>}</div>
-  if (!w) return theirs ? null : <Link className="card" to={`/goal/${a.id}`}>{head}<span className="s14 soft">No goal yet. Add one when you're ready.</span></Link>
-  const v = m.value(w), p = pace(w, v, m.today)
-  const steps = (m.leadsOf.get(w.id) ?? []).filter((l) => l.status === 'active').map((l) => ({ l, log: m.log(l.id, m.doesIt(l, m.me) ? m.me : l.assignee ?? a.owner_id) }))
-  const now = addScores(steps.map((s) => last30(s.l, s.log, m.today))), was = addScores(steps.map((s) => previous30(s.l, s.log, m.today)))
-  return (
-    <Link className="card" to={`/area/${a.id}`}>
-      {head}
-      <span className="s14 soft">{wigLine(w)}</span>
-      <Bar value={fraction(w, v)} split={theirs ? 0 : undefined} tick={w.lag_type === "yesno" ? undefined : p.expected} />
-      <div className="row between s13"><Amount w={w} v={v} />{w.lag_type !== 'yesno' && <span className="soft" style={{ textAlign: 'right' }}>{p.label}</span>}</div>
-      <hr /><span className="s12 quiet">{!steps.length ? 'No daily step yet' : !now.total ? 'Steps have just started' : `Steps done, last 30 days: ${now.done} of ${now.total}${was.total ? ` · the 30 before: ${was.done} of ${was.total}` : ''}`}</span>
-    </Link>
-  )
-}
-function Amount({ w, v }: { w: Wig; v: number }) {
-  if (w.lag_type === 'yesno') return <span><b>{v >= 1 ? 'Reached' : 'Not yet'}</b></span>
-  return <span><b>{outOf(v, w.to_value, w.unit)[0]}</b> of {outOf(v, w.to_value, w.unit)[1]} · {Math.round(fraction(w, v) * 100)}%</span>
-}
-
 export function AreaPage() {
   const m = useModel()
   const { id } = useParams()
   const a = m.areas.find((x) => x.id === id)
-  if (!a) return <Navigate to="/progress" replace />
+  if (!a) return <Navigate to="/year" replace />
   const w = m.wigOf.get(a.id), edit = m.canEdit(a), tag = who(m, a)
   const goal = w && m.goals.find((g) => g.id === m.goalOf(w))
   const steps = (w && m.leadsOf.get(w.id)) ?? []
   return (
-    <Page title={a.name} nav back={{ to: '/progress', label: 'Progress' }}>
+    <Page title={a.name} nav back={{ to: '/year', label: 'This year' }}>
       <div className="stack tight"><div className="row"><h1>{a.name}</h1>{tag && <span className={'tag' + (edit ? '' : ' amber')}>{tag}</span>}</div>
         {a.identity && <p className="b">{a.identity}</p>}
         {goal && <p className="s14 quiet">Moves you toward: {goal.text}</p>}
@@ -155,7 +102,7 @@ function GoalCard({ m, a, w, edit }: { m: Model; a: Area; w: Wig; edit: boolean 
       {yes ? <div className="row between"><span className="big" style={{ fontSize: 30 }}>{v >= 1 ? 'Reached' : 'Not yet'}</span>{edit && <button className={'btn small' + (v >= 1 ? ' alt' : '')} onClick={() => { if (v >= 1) { const mineIds = es.filter((e) => e.user_id === m.me).map((e) => e.id); del('lag_entries', ...mineIds) } else { act.addEntry(w, m.today, 1, ''); toast('You did it.') } }}>{v >= 1 ? 'Undo' : 'Mark as reached'}</button>}</div> : <>
         <div className="row wrap" style={{ alignItems: 'baseline' }}><span className="big" style={{ fontSize: 34 }}>{outOf(v, w.to_value, w.unit)[0]}</span><span className="soft">of {amount(w.to_value, w.unit)} · {Math.round(f * 100)}%</span></div>
         <Bar size="thick" value={f} tick={p.expected} split={!edit ? 0 : joint && theirs > 0 && range > 0 ? Math.max(0, f - theirs / range) : undefined} />
-        <div className="row wrap s13">{joint && <><span className="row" style={{ gap: 6 }}><i style={{ width: 10, height: 10, borderRadius: 3, background: 'var(--green)' }} />{m.myName} {amount(mine, w.unit)}</span><span className="row" style={{ gap: 6 }}><i style={{ width: 10, height: 10, borderRadius: 3, background: 'var(--amber)' }} />{m.partnerName} {amount(theirs, w.unit)}</span></>}<span className="soft right">{p.label}</span></div>
+        <div className="row wrap s13">{joint && <><span className="row" style={{ gap: 6 }}><i style={{ width: 10, height: 10, borderRadius: 3, background: 'var(--main)' }} />{m.myName} {amount(mine, w.unit)}</span><span className="row" style={{ gap: 6 }}><i style={{ width: 10, height: 10, borderRadius: 3, background: 'var(--pair)' }} />{m.partnerName} {amount(theirs, w.unit)}</span></>}<span className="soft right">{p.label}</span></div>
         <div className="ms" aria-hidden="true">{ms.slice(-8).map((x) => <span key={x} className={reached(w, v, x) ? 'got' : x === next ? 'next' : ''}>{x >= 10000 ? num(x / 1000) + 'k' : num(x)}</span>)}</div>
         <p className="s13 soft">{next === undefined ? 'You reached your goal.' : `Next milestone: ${amount(next, w.unit)}, ${amount(Math.abs(next - v), w.unit)} to go.`}</p>
         {edit && (adding ? <form className="stack" onSubmit={(e) => { e.preventDefault(); add() }}>
@@ -199,31 +146,31 @@ function Grid({ m, a, steps }: { m: Model; a: Area; steps: Lead[] }) {
   const from = addDays(m.today, -27)
   const rows = steps.filter((l) => l.status === 'active').flatMap((l) => (l.everyone ? [m.canEdit(a) ? m.me : a.owner_id, ...(m.partnerId && a.sharing === 'ours' ? [m.partnerId] : [])] : [l.assignee ?? a.owner_id]).map((u) => ({ l, u })))
   if (!rows.length) return null
-  return <div className="card"><div className="row between"><span className="lbl">Last 4 weeks</span><span className="s12 quiet">green done · ring rest · grey missed</span></div>
+  return <div className="card"><div className="row between"><span className="lbl">Last 4 weeks</span><span className="s12 quiet">blue done · ring rest · dim missed</span></div>
     {rows.map(({ l, u }) => <div key={l.id + u} className="stack tight"><span className="s13 b">{m.coupleMode && a.sharing !== 'private' ? `${m.nameOf(u)} · ` : ''}{l.action}</span><Dots days={[...eachDay(from, m.today)].map((day) => ({ day, dot: dotFor(l, m.log(l.id, u), day, m.today) }))} /></div>)}
-    <p className="s12 quiet">No streaks, no resets. A missed day is just a grey dot.</p></div>
+    <p className="s12 quiet">No streaks, no resets. A missed day is just a dim dot.</p></div>
 }
 
 export function GoalPage() {
   const m = useModel(), nav = useNavigate(), { id } = useParams()
   const a = m.myAreas.find((x) => x.id === id)
-  if (!a) return <Navigate to="/progress" replace />
+  if (!a) return <Navigate to="/year" replace />
   const isNew = !m.wigOf.get(a.id)
-  return <Page title="Yearly goal" back={`/area/${a.id}`}><span className="lbl">{a.name}</span><h1 style={{ fontSize: 26 }}>{isNew ? 'The one goal that matters most this year' : 'Change this goal'}</h1><GoalForm m={m} area={a} done={() => nav(isNew ? `/step/new/${a.id}` : `/area/${a.id}`)} /></Page>
+  return <Page title="Yearly goal" back={`/area/${a.id}`}><span className="lbl">{a.name}</span><h1 style={{ fontSize: 23 }}>{isNew ? 'The one goal that matters most this year' : 'Change this goal'}</h1><GoalForm m={m} area={a} done={() => nav(isNew ? `/step/new/${a.id}` : `/area/${a.id}`)} /></Page>
 }
 export function StepPage() {
   const m = useModel(), nav = useNavigate(), { id, area, grow } = useParams()
   const lead = m.myAreas.flatMap((a) => { const w = m.wigOf.get(a.id); return (w && m.leadsOf.get(w.id)) ?? [] }).find((l) => l.id === id)
   const a = area ? m.myAreas.find((x) => x.id === area) : lead && m.areaOfWig.get(lead.wig_id!)
   const w = a && m.wigOf.get(a.id)
-  if (!a || !w) return <Navigate to="/progress" replace />
-  return <Page title="Daily step" back={`/area/${a.id}`}><span className="lbl">{a.name}</span><h1 style={{ fontSize: 26 }}>{grow ? 'Slightly bigger, still easy' : lead ? 'Change this step' : 'One small daily step'}</h1>{grow && <p className="soft">Add about 1%, not double. You can always go back.</p>}<StepForm m={m} area={a} wig={w} lead={lead} live growing={!!grow} done={() => nav(`/area/${a.id}`)} /></Page>
+  if (!a || !w) return <Navigate to="/year" replace />
+  return <Page title="Daily step" back={`/area/${a.id}`}><span className="lbl">{a.name}</span><h1 style={{ fontSize: 23 }}>{grow ? 'Slightly bigger, still easy' : lead ? 'Change this step' : 'One small daily step'}</h1>{grow && <p className="soft">Add about 1%, not double. You can always go back.</p>}<StepForm m={m} area={a} wig={w} lead={lead} live growing={!!grow} done={() => nav(`/area/${a.id}`)} /></Page>
 }
 export function PlanPage() {
   const m = useModel(), nav = useNavigate(), { id } = useParams()
   const a = m.myAreas.find((x) => x.id === id), w = a && m.wigOf.get(a.id)
-  if (!a || !w) return <Navigate to="/progress" replace />
-  return <Page title="Plan for a hard day" back={`/area/${a.id}`}><h1 style={{ fontSize: 26 }}>Plan for a hard day</h1><IfThenForm area={a} wig={w} done={() => nav(`/area/${a.id}`)} /></Page>
+  if (!a || !w) return <Navigate to="/year" replace />
+  return <Page title="Plan for a hard day" back={`/area/${a.id}`}><h1 style={{ fontSize: 23 }}>Plan for a hard day</h1><IfThenForm area={a} wig={w} done={() => nav(`/area/${a.id}`)} /></Page>
 }
 export function AreasPage() {
   const m = useModel(), nav = useNavigate(), { id } = useParams()
@@ -233,35 +180,30 @@ export function AreasPage() {
     <Field label="Name" value={a.name} set={(v) => v && patch('areas', a.id, { name: v })} maxLength={60} />
     <Field label="Who I want to be here" value={a.identity} set={(identity) => patch('areas', a.id, { identity })} maxLength={500} placeholder="I am someone who…" />
     {m.coupleMode && m.isMine(a) && <Sharing m={m} area={a} />}
-    {m.isMine(a) && <button className="link danger" onClick={() => { patch('areas', a.id, { active: false }); nav('/progress') }}>Put this area aside</button>}
+    {m.isMine(a) && <button className="link danger" onClick={() => { patch('areas', a.id, { active: false }); nav('/year') }}>Put this area aside</button>}
     <Link className="btn push" style={{ flex: 'none' }} to={`/area/${a.id}`}>Done</Link></Page>
   const mine = m.areas.filter(m.isMine), n = m.myAreas.length
   const add = () => { const t = name.trim(); if (t) { act.addArea(t, m.year, m.areas.length); setName('') } }
-  return <Page title="Areas" back="/progress"><h1>Your areas</h1><p className="soft">Focus on up to 7. An area you put aside keeps its history.</p>
+  return <Page title="Areas" back="/year"><h1>Your areas</h1><p className="soft">Focus on up to 7. An area you put aside keeps its history.</p>
     <div className="row wrap">{mine.map((x) => <Chip key={x.id} on={x.active} onClick={() => (x.active || n < 7) && patch('areas', x.id, { active: !x.active })}>{x.name}</Chip>)}</div>
     <form className="row" style={{ alignItems: 'flex-end' }} onSubmit={(e) => { e.preventDefault(); add() }}><div className="grow"><Field label="Add your own" value={name} set={setName} maxLength={60} /></div><button className="btn alt small" disabled={!name.trim() || n >= 7}>Add</button></form>
-    <Link className="btn push" style={{ flex: 'none' }} to="/progress">Done</Link></Page>
+    <Link className="btn push" style={{ flex: 'none' }} to="/year">Done</Link></Page>
 }
 
-export function YearPage() {
-  const m = useModel(), d = m.yearData, path = yearPath(d), list = badges(d)
-  const months = recapMonths(d), [pick, setPick] = useState(months[0])
+export function Recap({ m }: { m: Model }) {
+  const d = m.yearData, months = recapMonths(d), [pick, setPick] = useState(months[0])
   const r = pick ? recap(d, pick) : null
+  return <div className="card"><div className="row between"><h2>Monthly recap</h2><span className="s13 quiet">You vs past you</span></div>
+    {months.length > 1 && <div className="row wrap">{months.slice(0, 6).map((x) => <Chip key={x} on={x === pick} onClick={() => setPick(x)}>{monthYear(x + '-01').replace(` ${m.year}`, '')}</Chip>)}</div>}
+    {r ? <><h3>{r.title}</h3><p className="s14 soft">{r.lead}</p>{r.rows.map((x) => <div key={x.k} className="row between s14 top"><span className="soft">{x.k}</span><b style={{ textAlign: 'right' }}>{x.v}</b></div>)}<div className="tile s13" style={{ padding: 12 }}>{r.note}</div></> : <p className="s14 soft">Your first recap arrives on the 1st of next month. From then on, it compares you with the month before.</p>}</div>
+}
+export function Kept({ m }: { m: Model }) {
+  const d = m.yearData, list = badges(d), marks = landmarks(d).slice(-5).reverse()
   const near = list.filter((b) => !b.earned && b.progress && b.progress.n > 0).sort((a, b) => b.progress!.n / b.progress!.of - a.progress!.n / a.progress!.of)[0]
-  const votes = votesOf(d).length
-  const marks = path.marks.filter((x) => x.kind !== 'rest').slice(-5)
-  return (
-    <Page title="Your year" nav back={{ to: '/progress', label: 'Progress' }}>
-      <div className="stack tight"><span className="lbl">Your year · {m.year}</span><h1 style={{ fontSize: 44 }}>{num(votes)} <span style={{ fontSize: 22 }}>{votes === 1 ? 'vote' : 'votes'} cast</span></h1><p className="s15 soft">Every check-in is a vote for who you want to become. This number only goes up.</p></div>
-      <div className="card"><h2 className="s15">Your year path</h2><YearPath data={path} />
-        {marks.map((x, i) => <div key={i} className="row s13 soft" style={{ gap: 8 }}><i style={{ width: 14, height: 14, borderRadius: 7, flex: 'none', background: x.kind === 'journey' ? 'var(--amber)' : 'var(--green)' }} /><span><b style={{ color: 'var(--ink)' }}>{x.title}</b> · {fullDate(x.detail)}</span></div>)}
-        <p className="s12 quiet">Your path grows with every vote. A missed day adds nothing and leaves no mark, so a slow week is just a shorter stretch.</p></div>
-      <div className="card"><div className="row between"><h2 className="s15">Monthly recap</h2><span className="s12 quiet">You vs past you</span></div>
-        {months.length > 1 && <div className="row wrap">{months.slice(0, 6).map((x) => <Chip key={x} on={x === pick} onClick={() => setPick(x)}>{monthYear(x + '-01').replace(` ${m.year}`, '')}</Chip>)}</div>}
-        {r ? <><h3>{r.title}</h3><p className="s14 soft">{r.lead}</p>{r.rows.map((x) => <div key={x.k} className="row between s14 top"><span className="soft">{x.k}</span><b style={{ textAlign: 'right' }}>{x.v}</b></div>)}<div className="tile s13" style={{ padding: 12 }}>{r.note}</div></> : <p className="s14 soft">Your first recap arrives on the 1st of next month. From then on, it compares you with the month before.</p>}</div>
-      <div className="card"><h2 className="s15">Badges</h2><p className="s13 soft">Earned once, kept forever. None of them count days in a row.</p>
-        <div className="tiles">{[...list].sort((a, b) => (a.earned ? 0 : 1) - (b.earned ? 0 : 1)).map((b) => <div key={b.id} className={'badge' + (b.earned ? ' got' : '')}><span aria-hidden="true">{b.icon}</span><b>{b.name}</b><span className="quiet">{b.earned ? shortDate(b.earned) : b.progress ? `${b.progress.n} of ${num(b.progress.of)}` : 'Not yet'}</span></div>)}</div>
-        {near && <p className="s13 soft">Closest: {near.name}, {num(near.progress!.of - near.progress!.n)} to go.</p>}</div>
-    </Page>
-  )
+  return <>
+    {marks.length > 0 && <div className="card"><h2>Lit along the way</h2>{marks.map((x, i) => <div key={i} className="row s14 soft" style={{ gap: 10 }}><Star size={18} color={x.kind === 'journey' ? 'var(--star)' : 'var(--pair)'} /><span><b style={{ color: 'var(--ink)' }}>{x.title}</b> · {fullDate(x.date)}</span></div>)}</div>}
+    <div className="card"><h2>Badges</h2><p className="s13 soft">Earned once, kept forever. None of them count days in a row.</p>
+      <div className="tiles">{[...list].sort((a, b) => (a.earned ? 0 : 1) - (b.earned ? 0 : 1)).map((b) => <div key={b.id} className={'badge' + (b.earned ? ' got' : '')}><span aria-hidden="true">{b.icon}</span><b>{b.name}</b><span className="quiet">{b.earned ? shortDate(b.earned) : b.progress ? `${b.progress.n} of ${num(b.progress.of)}` : 'Not yet'}</span></div>)}</div>
+      {near && <p className="s13 soft">Closest: {near.name}, {num(near.progress!.of - near.progress!.n)} to go.</p>}</div>
+  </>
 }

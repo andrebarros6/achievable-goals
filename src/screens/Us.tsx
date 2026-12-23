@@ -9,7 +9,7 @@ import { amount, outOf, plural, recipe, wigLine } from '../lib/format'
 import { fraction, isPlanned, last30, pace } from '../lib/rules'
 import { Bar } from '../ui/charts'
 import { Field, I, Icon, Page, SyncNote, toast } from '../ui/kit'
-import { CheerButton } from './Progress'
+import { CheerButton } from './Areas'
 
 export function InviteCard({ m }: { m: Model }) {
   const [link, setLink] = useState(''), [busy, setBusy] = useState(false)
@@ -57,7 +57,7 @@ export function Us() {
         const split = w.lag_type === 'sum' && range > 0 && theirs > 0 ? Math.max(0, f - theirs / range) : undefined
         return <Link key={a.id} to={`/area/${a.id}`} className="card"><div className="row between"><h3>{w.title}</h3>{w.lag_type !== 'yesno' && <span className="s13 soft">{pace(w, v, m.today).label}</span>}</div>
           {w.lag_type === 'yesno' ? <span className="s14">{v >= 1 ? 'Reached' : wigLine(w)}</span> : <><span className="s14"><b>{outOf(v, w.to_value, w.unit)[0]}</b> of {outOf(v, w.to_value, w.unit)[1]} · {Math.round(f * 100)}%</span><Bar size="thick" value={f} tick={pace(w, v, m.today).expected} split={split} /></>}
-          {w.lag_type === 'sum' && <span className="row s13"><span><span aria-hidden="true" style={{ color: 'var(--green)' }}>■</span> {m.myName} {amount(mine, w.unit)}</span><span><span aria-hidden="true" style={{ color: 'var(--amber)' }}>■</span> {m.partnerName} {amount(theirs, w.unit)}</span></span>}
+          {w.lag_type === 'sum' && <span className="row s13"><span><span aria-hidden="true" style={{ color: 'var(--main)' }}>■</span> {m.myName} {amount(mine, w.unit)}</span><span><span aria-hidden="true" style={{ color: 'var(--pair)' }}>■</span> {m.partnerName} {amount(theirs, w.unit)}</span></span>}
           {w.lag_type === 'sum' && <><hr /><span className="s12 quiet">Started at {amount(w.from_value, w.unit)} on {shortDate(w.start_date)}. Shown side by side, never ranked.</span></>}</Link>
       })}
       {feed.length > 0 && <><h2 className="lbl">Today together</h2><div className="card">{feed.map(({ a, l, u, r }) => {

@@ -10,17 +10,15 @@ export const Icon = ({ d, size = 20, width = 2 }: { d: string; size?: number; wi
 export const I = {
   back: 'M15 5l-7 7 7 7', next: 'M9 5l7 7-7 7', check: 'M5 12l5 5 9-10',
   heart: 'M12 20s-7-4.5-7-10a4 4 0 017-2.5A4 4 0 0119 10c0 5.5-7 10-7 10z',
-  today: 'M12 3a9 9 0 100 18 9 9 0 000-18M8 12l3 3 5-6', bars: 'M4 20V10M10 20V4M16 20v-7M22 20H2',
-  us: 'M8 6a3 3 0 100 6 3 3 0 000-6M16 6a3 3 0 100 6 3 3 0 000-6M2 20c0-3 3-5 6-5s6 2 6 5M14 15c3 0 8 1 8 5',
   gear: 'M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4',
 }
 
-export function Page({ children, nav, wide, back, title }: { children: ReactNode; nav?: boolean; wide?: boolean; back?: string | { to: string; label: string }; title: string }) {
+export function Page({ children, nav, back, title }: { children: ReactNode; nav?: boolean; back?: string | { to: string; label: string }; title: string }) {
   useEffect(() => { document.title = title; window.scrollTo(0, 0) }, [title])
   const b = typeof back === 'string' ? { to: back, label: 'Back' } : back
   return (
     <>
-      <main className={`page ${nav ? 'nav-room' : ''} ${wide ? 'wide' : ''}`}>
+      <main className={`page ${nav ? 'nav-room' : ''}`}>
         {b && <Link to={b.to} className="link" style={{ margin: '-8px 0' }}><Icon d={I.back} />{b.label}</Link>}
         {children}
       </main>
@@ -28,14 +26,15 @@ export function Page({ children, nav, wide, back, title }: { children: ReactNode
     </>
   )
 }
-function Nav() {
+export function Nav() {
   const m = useModel()
   return (
     <nav className="bar" aria-label="Main">
-      <NavLink to="/today"><Icon d={I.today} size={22} />Today</NavLink>
-      <NavLink to="/progress"><Icon d={I.bars} size={22} />Progress</NavLink>
-      {m.coupleMode && <NavLink to="/us"><Icon d={I.us} size={22} />Us</NavLink>}
-      <NavLink to="/settings"><Icon d={I.gear} size={22} />Settings</NavLink>
+      <NavLink to="/today">Today</NavLink>
+      <NavLink to="/year">This year</NavLink>
+      <NavLink to="/life">Life</NavLink>
+      {m.coupleMode && <NavLink to="/us">Us</NavLink>}
+      <NavLink to="/settings" className="set" aria-label="Settings"><Icon d={I.gear} size={22} /></NavLink>
     </nav>
   )
 }

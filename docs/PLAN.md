@@ -40,7 +40,7 @@ These can all be changed.
 
 ## Where things are
 
-- `src/brand.ts`: the app's name. `src/theme.css`: colours, fonts and corners.
+- `src/brand.ts`: the app's name. `src/theme.css`: colours, fonts and corners. `src/ui/sky.tsx` draws the giant 1%, the turning sky and the constellations; `src/lib/sky.ts` holds their rules (any number of steps completes the 1%, shapes come from life areas, never from goal text).
 - `src/lib`: the rules (misses, consistency, pace, milestones, votes, badges). `tests/unit` covers them.
 - `src/data`: storage, sync and actions. `src/screens`: one file per part of the app.
 - `supabase/migrations`: tables, privacy rules, couples, email timing. `supabase/functions/send-emails`: the emails.

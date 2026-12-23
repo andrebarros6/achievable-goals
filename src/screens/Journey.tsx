@@ -48,7 +48,7 @@ export function JourneyHome() {
         })}
       </div>
       {m.coupleMode && !m.partnerId && <InviteCard m={m} />}
-      {next > 7 ? <Link className="btn" style={{ flex: 'none' }} to="/progress">See my dashboard</Link>
+      {next > 7 ? <Link className="btn" style={{ flex: 'none' }} to="/today">Go to today</Link>
         : wait ? <><p className="center soft s15">Done for today. Ideas often come overnight, so Day {next} is best kept for tomorrow.</p><Link className="btn alt" style={{ flex: 'none' }} to={`/journey/${next}`}>Open Day {next} anyway</Link></>
         : <Link className="btn" style={{ flex: 'none' }} to={`/journey/${next}`}>{j.parked.includes(next) ? 'Back to' : 'Start'} Day {next} · {JOURNEY[next - 1].name}</Link>}
     </Page>
@@ -62,7 +62,7 @@ function Shell({ day, title, children, save, m, ready = true, why, saveLabel }: 
   return (
     <Page title={`Day ${day} · ${JOURNEY[day - 1].name}`} back={HOME}>
       <div className="row between"><span className="lbl">Day {day} · {JOURNEY[day - 1].name}</span><span className="s13 quiet">Take your time</span></div>
-      <h1 style={{ fontSize: 26 }}>{title}</h1>
+      <h1 style={{ fontSize: 23 }}>{title}</h1>
       {children}
       {err && !ready && <p role="alert" className="s14">{why}</p>}
       <div className="row push" style={{ paddingTop: 8 }}>
@@ -228,7 +228,7 @@ function Identity({ m, area }: { m: Model; area: Area }) {
   return (
     <Page title="Who you want to be" back={{ to: '/journey/4', label: 'Areas' }}>
       <span className="lbl">{area.name} · {i + 1} of {order.length}</span>
-      <h1 style={{ fontSize: 26 }}>Who do you want to become here?</h1>
+      <h1 style={{ fontSize: 23 }}>Who do you want to become here?</h1>
       <p className="s15 soft">Every small action is a vote for this person.</p>
       <Field key={area.id} label={`In ${area.name.toLowerCase()}, I am…`} value={area.identity} set={(identity) => patch('areas', area.id, { identity })} maxLength={500} placeholder={area.sharing === 'ours' ? 'We are…' : 'I am someone who…'} />
       <Example key={'x' + area.id} use={() => patch('areas', area.id, { identity: area.sharing === 'ours' ? ex.we : ex.identity })}>{area.sharing === 'ours' ? ex.we : ex.identity}.</Example>
@@ -271,7 +271,7 @@ function Day5({ m }: { m: Model }) {
 export const Gap = ({ goal }: { goal: LifetimeGoal }) => <div className="card sand"><p className="s14">"{goal.text}" has no yearly goal yet. Add one, or let it rest this year.</p><button className="link" style={{ minHeight: 32 }} onClick={() => patch('lifetime_goals', goal.id, { status: 'resting' })}>Let it rest this year</button></div>
 function GoalPage({ m, area }: { m: Model; area: Area }) {
   const nav = useNavigate()
-  return <Page title={`${area.name} goal`} back={{ to: '/journey/5', label: 'Yearly goals' }}><span className="lbl">{area.name}</span><h1 style={{ fontSize: 26 }}>The one goal that matters most this year</h1>{area.identity && <p className="soft s15">"{area.identity}"</p>}<GoalForm key={area.id} m={m} area={area} done={() => nav('/journey/5')} /></Page>
+  return <Page title={`${area.name} goal`} back={{ to: '/journey/5', label: 'Yearly goals' }}><span className="lbl">{area.name}</span><h1 style={{ fontSize: 23 }}>The one goal that matters most this year</h1>{area.identity && <p className="soft s15">"{area.identity}"</p>}<GoalForm key={area.id} m={m} area={area} done={() => nav('/journey/5')} /></Page>
 }
 function Day6({ m }: { m: Model }) {
   const withGoal = m.myAreas.filter((a) => m.wigOf.get(a.id))
@@ -294,8 +294,8 @@ function StepPage({ m, area }: { m: Model; area: Area }) {
   return (
     <Page title={`${area.name} steps`} back={{ to: '/journey/6', label: 'Daily steps' }}>
       <span className="lbl">{area.name} · {wig.title}</span>
-      {open ? <><h1 style={{ fontSize: 26 }}>{open === 'new' ? 'One small daily step' : 'Change this step'}</h1><StepForm key={open} m={m} area={area} wig={wig} lead={steps.find((s) => s.id === open)} live={live} done={() => setOpen(null)} /></> : <>
-        <h1 style={{ fontSize: 26 }}>Your steps</h1>
+      {open ? <><h1 style={{ fontSize: 23 }}>{open === 'new' ? 'One small daily step' : 'Change this step'}</h1><StepForm key={open} m={m} area={area} wig={wig} lead={steps.find((s) => s.id === open)} live={live} done={() => setOpen(null)} /></> : <>
+        <h1 style={{ fontSize: 23 }}>Your steps</h1>
         {steps.map((s) => <button key={s.id} className="opt" onClick={() => setOpen(s.id)}><span className="b s15">{recipe(s)}</span><span className="s13 soft">2-minute version: {s.floor}{area.sharing === 'ours' && ` · ${s.everyone ? 'Both' : m.nameOf(s.assignee)}`}</span></button>)}
         <button className="link" onClick={() => setOpen('new')}>Add another step</button>
         {!jointReady(m, area) && <p className="card sand s14">This goal is shared, so you each need a step, or one for both.</p>}
@@ -336,8 +336,8 @@ export function Designed() {
       <span className="lbl" style={{ marginTop: 40 }}>Your year is designed</span>
       <h1 style={{ fontSize: 34 }}>You took the time. Now it's a few minutes a day.</h1>
       <p className="soft">Your reflection habit is complete. From tomorrow, Today shows your new daily steps. Missing a day is fine. If you do, we'll offer the 2-minute version the next day.</p>
-      <div className="card"><div className="big" style={{ color: 'var(--green)', fontSize: 30 }}>1% a day ≈ 37× a year</div><p className="s14 soft">Small actions, done most days, compound.</p></div>
-      <Link className="btn push" style={{ flex: 'none' }} to="/progress">See my dashboard</Link>
+      <div className="card"><div className="big" style={{ color: 'var(--pair)', fontSize: 22 }}>1% a day ≈ 37× a year</div><p className="s14 soft">Small actions, done most days, compound.</p></div>
+      <Link className="btn push" style={{ flex: 'none' }} to="/today">Go to today</Link>
     </Page>
   )
 }
@@ -351,18 +351,18 @@ export function Small() {
   if (!m.journey) return <Navigate to="/" replace />
   if (!area) return (
     <Page title="Start small" back={m.live ? '/today' : undefined}>
-      <span className="lbl">Start small · 1 of 4</span><h1 style={{ fontSize: 26 }}>Where would one small step help most?</h1>
+      <span className="lbl">Start small · 1 of 4</span><h1 style={{ fontSize: 23 }}>Where would one small step help most?</h1>
       <p className="s15 soft">Pick one part of life. The others can wait.</p>
       <AreaPicker m={m} single={(a) => { patch('areas', a.id, { active: true }); nav(`/small/${a.id}/who`) }} />
     </Page>
   )
   const wig = m.wigOf.get(area.id), ex = exampleFor(area.name)
   const r = m.ratings.get(area.id)?.at(-1)?.rating
-  if (part === 'goal') return <Page title="Your goal" back={`/small/${area.id}/who`}><span className="lbl">{area.name} · 3 of 4</span><h1 style={{ fontSize: 26 }}>What would you like to reach this year?</h1><GoalForm m={m} area={area} button="Next: one daily step" done={() => nav(`/small/${area.id}/step`)} /></Page>
-  if (part === 'step' && wig) return <Page title="Your step" back={`/small/${area.id}/goal`}><span className="lbl">{area.name} · 4 of 4</span><h1 style={{ fontSize: 26 }}>What small thing, done most days, moves it?</h1><StepForm m={m} area={area} wig={wig} live button="Start today" done={() => { toast('You’re set. Your first step is ready.'); nav('/today') }} /></Page>
+  if (part === 'goal') return <Page title="Your goal" back={`/small/${area.id}/who`}><span className="lbl">{area.name} · 3 of 4</span><h1 style={{ fontSize: 23 }}>What would you like to reach this year?</h1><GoalForm m={m} area={area} button="Next: one daily step" done={() => nav(`/small/${area.id}/step`)} /></Page>
+  if (part === 'step' && wig) return <Page title="Your step" back={`/small/${area.id}/goal`}><span className="lbl">{area.name} · 4 of 4</span><h1 style={{ fontSize: 23 }}>What small thing, done most days, moves it?</h1><StepForm m={m} area={area} wig={wig} live button="Start today" done={() => { toast('You’re set. Your first step is ready.'); nav('/today') }} /></Page>
   return (
     <Page title="Who you want to be" back="/small">
-      <span className="lbl">{area.name} · 2 of 4</span><h1 style={{ fontSize: 26 }}>Who do you want to become here?</h1>
+      <span className="lbl">{area.name} · 2 of 4</span><h1 style={{ fontSize: 23 }}>Who do you want to become here?</h1>
       <div className="card" style={{ flexDirection: 'row', alignItems: 'center' }}><span className="grow s15">How is it going today, from 1 to 10?</span><button className="stepper" aria-label="Lower" disabled={r === 1} onClick={() => act.rate(area, r ? r - 1 : 5, m.today)}>−</button><b style={{ width: 28, textAlign: 'center' }}>{r ?? '–'}</b><button className="stepper" aria-label="Raise" disabled={r === 10} onClick={() => act.rate(area, r ? r + 1 : 5, m.today)}>+</button></div>
       <Field label="Every small action is a vote for this person" value={area.identity} set={(identity) => patch('areas', area.id, { identity })} maxLength={500} placeholder="I am someone who…" />
       <Example use={() => patch('areas', area.id, { identity: ex.identity })}>{ex.identity}.</Example>

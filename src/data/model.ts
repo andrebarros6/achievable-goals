@@ -2,7 +2,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import { addDays, diffDays, toDay, yearOf } from '../lib/dates'
 import { currentValue, isPlanned, missRun, type Log } from '../lib/rules'
-import type { MyStep, YearData } from '../lib/rewards'
+import { votesOf, type MyStep, type YearData } from '../lib/rewards'
+import { MOST_GOALS } from '../lib/sky'
 import type { Area, Checkin, Day, Lead, Rating, Wig } from '../lib/types'
 import { useStore, type State } from './store'
 
@@ -93,8 +94,16 @@ export function buildModel(s: State, today: Day) {
     wigs: myAreas.flatMap((a) => { const w = wigOf.get(a.id); return w ? [{ wig: w, entries: entries.get(w.id) ?? [], area: a.name }] : [] }),
     committedAt: journey?.committed_at ?? null, journeyDone: daysDone.length >= 7 ? journey!.days_done['7'] : null,
   }
+  // One star per daily step. Steps put away keep their star if they were ever done this year.
+  const daysOf = group(votesOf(yearData), (c) => c.lead_id)
+  const skyGoals = goals.filter((g) => g.text.trim()).slice(0, MOST_GOALS)
+  const stars = all('leads').filter((l) => l.kind === 'step' && l.status !== 'draft').flatMap((l) => {
+    const w = l.wig_id ? rows.wigs[l.wig_id] : null, a = w && areas.find((x) => x.id === w.area_id), days = daysOf.get(l.id)?.length ?? 0
+    if (!w || !a || !canEdit(a) || (!days && !(doesIt(l, me) && l.status === 'active' && a.active && !w.archived))) return []
+    return [{ lead: l, days, goal: skyGoals.findIndex((g) => g.id === goalOf(w)), lit: ['full', 'floor'].includes(log(l.id, me).get(today) ?? '') }]
+  }).sort((p, q) => (p.lead.start_date + p.lead.remind_at + p.lead.id < q.lead.start_date + q.lead.remind_at + q.lead.id ? -1 : 1))
   return {
-    me, today, year, couple, coupleMode, partnerId, partnerName, myName, settings, journey, daysDone,
+    me, today, year, stars, skyGoals, couple, coupleMode, partnerId, partnerName, myName, settings, journey, daysDone,
     lifeDesign: rows.life_designs[me] ?? null,
     plan: all('plans').find((p) => p.owner_id === me && p.year === year) ?? null,
     areas, activeAreas, myAreas, isMine, canEdit, wigOf, areaOfWig, leadsOf, log, doesIt, goalOf, stepsForGoal,
