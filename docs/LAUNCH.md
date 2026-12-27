@@ -25,9 +25,12 @@ Do these in order. Never put the secrets in this repository: it is public.
 ## 4. The app
 
 1. On any static host, build with `npm run build` and serve `dist`. Send unknown addresses to `index.html`.
-2. Set the four values from `.env.example`. Without the two Supabase values the app is only a demo.
+2. Or use the `Dockerfile`, which builds the app and serves it on port 80. Pass the three values as build arguments.
+3. Set the three values from `.env.example`; they are read when the app is built, not when it starts. Without the two Supabase values the app is only a demo.
 
 ## 5. Name
+
+The address is a subdomain of `barrosbuilds.com`. Pick it with the name: installed apps and saved data belong to the address, so changing it later makes people sign in and install again.
 
 Change `src/brand.ts` and the `APP_NAME` secret.
 

@@ -1,7 +1,6 @@
-import { APP_NAME } from '../brand'
+import { APP_NAME, CONTACT_EMAIL } from '../brand'
 import { Page } from '../ui/kit'
 
-const contact = import.meta.env.VITE_CONTACT_EMAIL as string | undefined
 const owner = import.meta.env.VITE_OPERATOR_NAME as string | undefined
 
 export const Privacy = () => (
@@ -20,7 +19,7 @@ export const Privacy = () => (
       <h2>How long, and your rights</h2>
       <p>We keep your data while you have an account. In Settings you can correct it, download all of it, or delete your account, which removes everything at once from the live service. Backups expire on their own shortly after. If you're in the EU you also have the right to object, to restrict use, and to complain to your data protection authority.</p>
       <h2>Contact</h2>
-      <p>{owner ? `${APP_NAME} is run by ${owner}. ` : ''}{contact ? <>Write to <a href={`mailto:${contact}`}>{contact}</a>.</> : 'Contact details will be added before launch.'}</p>
+      <p>{owner ? `${APP_NAME} is run by ${owner}. ` : ''}Write to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
     </div>
   </Page>
 )
