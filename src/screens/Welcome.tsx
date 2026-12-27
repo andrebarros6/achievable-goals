@@ -34,7 +34,7 @@ export function Welcome() {
       {step > 1 && <p className="s13 quiet">Before you start · {step} of 5</p>}
       {step === 1 && <>
         <div className="row between" style={{ minHeight: 44 }}><b style={{ fontFamily: 'var(--display)' }}>{APP_NAME}</b>{!signedIn && <Link className="link" to="/signin" style={{ alignSelf: 'center' }}>Sign in</Link>}</div>
-        <div style={{ margin: '-8px -20px 0' }} className="hero"><OnePercentIntro /></div>
+        <div style={{ margin: '-8px -20px 0', position: 'relative', zIndex: -1 }} className="hero"><OnePercentIntro /></div>
         <h1 style={{ fontSize: 34 }}>Get in the 1%.</h1>
         <p className="b">Better than yesterday’s you, that is. {TAGLINE}</p>
         <p className="soft">Design the life you want, then turn it into one tiny step for today. Each step is small. Together they compound.</p>
