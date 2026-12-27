@@ -29,7 +29,7 @@ function same(a: string, b: string) {
 Deno.serve(async (req) => {
   if (!env('CRON_SECRET') || !same(req.headers.get('x-cron-secret') ?? '', env('CRON_SECRET'))) return new Response('Not allowed', { status: 401 })
   for (const k of ['RESEND_API_KEY', 'EMAIL_FROM', 'APP_URL']) if (!env(k)) return new Response(`Missing ${k}`, { status: 500 })
-  const app = env('APP_NAME') || 'Goal App', url = env('APP_URL').replace(/\/$/, '')
+  const app = env('APP_NAME') || 'NorthLit', url = env('APP_URL').replace(/\/$/, '')
   const due = (await rpc('claim_emails', { max_rows: BATCH })) as Due[]
   if (!due.length) return Response.json({ sent: 0 })
   const mails = due.map((d) => ({ from: env('EMAIL_FROM'), to: [d.email], ...render(d, app, url), headers: { 'List-Unsubscribe': `<${url}/email?do=stop&t=${d.token}>` } }))
