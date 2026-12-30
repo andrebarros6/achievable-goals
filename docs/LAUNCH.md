@@ -6,7 +6,7 @@ Do these in order. Never put the secrets in this repository: it is public.
 
 1. Create a project in an EU region. The free plan works to start, but it pauses after a week without activity and has no backups. Pro is the safer choice once real people use it.
 2. Run `npx supabase link --project-ref <ref>` and `npx supabase db push`.
-3. In Authentication, URL Configuration: set the site URL to `https://northlit.barrosbuilds.com`. Under the Email provider, set the code length to 6. New projects use 8, and the app and emails expect 6.
+3. In Authentication, URL Configuration: set the site URL to `https://northstep.barrosbuilds.com`. Under the Email provider, set the code length to 6. New projects use 8, and the app and emails expect 6.
 
 ## 2. Email (Resend)
 
@@ -25,12 +25,12 @@ Do these in order. Never put the secrets in this repository: it is public.
 ## 4. The app
 
 1. On any static host, build with `npm run build` and serve `dist`. Send unknown addresses to `index.html`.
-2. Or use the `Dockerfile`, which builds the app and serves it on port 80. Pass the three values as build arguments.
+2. On Vercel, import the repository; `vercel.json` has the settings. On your own server, use the `Dockerfile`, which builds the app and serves it on port 80. Pass the three values as build arguments.
 3. Set the three values from `.env.example`; they are read when the app is built, not when it starts. Without the two Supabase values the app is only a demo.
 
 ## 5. Name and address
 
-NorthLit, at `https://northlit.barrosbuilds.com`. Installed apps and saved data belong to the address, so moving it later makes people sign in and install again.
+NorthStep, at `https://northstep.barrosbuilds.com`. Installed apps and saved data belong to the address, so moving it later makes people sign in and install again.
 
 To rename the app, change `src/brand.ts` and the `APP_NAME` secret.
 
