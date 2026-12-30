@@ -6,7 +6,7 @@ Do these in order. Never put the secrets in this repository: it is public.
 
 1. Create a project in an EU region. The free plan works to start, but it pauses after a week without activity and has no backups. Pro is the safer choice once real people use it.
 2. Run `npx supabase link --project-ref <ref>` and `npx supabase db push`.
-3. In Authentication, URL Configuration: set the site URL to `https://northlit.barrosbuilds.com`.
+3. In Authentication, URL Configuration: set the site URL to `https://northlit.barrosbuilds.com`. Under the Email provider, set the code length to 6. New projects use 8, and the app and emails expect 6.
 
 ## 2. Email (Resend)
 
