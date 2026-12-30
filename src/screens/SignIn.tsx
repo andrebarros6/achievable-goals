@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import { invite, keep, setPreview } from '../data/session'
 import { getState, sync } from '../data/store'
 import { supabase } from '../data/supabase'
+import { LINK_TAGS } from '../lib/source'
 import { Field, Page, toast } from '../ui/kit'
 
 export function SignIn() {
@@ -14,7 +15,7 @@ export function SignIn() {
   const nav = useNavigate()
   const send = async () => {
     setBusy(true); setErr('')
-    const { error } = await supabase!.auth.signInWithOtp({ email: email.trim(), options: { shouldCreateUser: true, emailRedirectTo: location.origin } })
+    const { error } = await supabase!.auth.signInWithOtp({ email: email.trim(), options: { shouldCreateUser: true, emailRedirectTo: location.origin, data: LINK_TAGS } })
     setBusy(false)
     if (error) setErr(error.status === 429 ? 'Too many codes in a short time. Please wait a minute and try again.' : error.status ? 'We couldn’t send a code to that address. Please check it and try again.' : 'No connection. Please try again when you’re online.')
     else setSent(true)

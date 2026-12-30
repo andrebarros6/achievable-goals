@@ -34,6 +34,10 @@ NorthLit, at `https://northlit.barrosbuilds.com`. Installed apps and saved data 
 
 To rename the app, change `src/brand.ts` and the `APP_NAME` secret.
 
-## 6. Check on a real phone
+## 6. See which posts bring signups
+
+Add `utm_source`, `utm_medium` and `utm_campaign` to every link you share. They are saved with new accounts only. Run `supabase/setup/signups-by-link.sql` in the SQL editor to see the counts.
+
+## 7. Check on a real phone
 
 Sign up with a code, add it to the home screen, link two accounts, check in offline, wait for one journey email, use its pause link, delete a test account.

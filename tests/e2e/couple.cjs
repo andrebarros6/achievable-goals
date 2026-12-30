@@ -31,6 +31,7 @@ async function code(email) {
   }
   throw new Error('No email for ' + email)
 }
+const tagsOf = (u) => u.p.evaluate(() => { const k = Object.keys(localStorage).find((x) => /^sb-.*-auth-token$/.test(x)); return JSON.parse(localStorage.getItem(k)).user.user_metadata.utm_campaign })
 async function signUp(u, couple) {
   await btn(u, /Start small/).click()
   if (couple) await btn(u, 'Me and my partner').click()
@@ -71,9 +72,10 @@ async function startSmall(u, area) {
   const t = async (name, f) => { step = name; await f(); console.log('ok  ' + name) }
   try {
     await t('sign up with an emailed code and start small', async () => {
-      await go(ana, '/start/4')
+      await go(ana, '/start/4?utm_source=linkedin&utm_medium=post&utm_campaign=first')
       await signUp(ana, true)
       await startSmall(ana, 'Money')
+      assert.equal(await tagsOf(ana), 'first')
       await shot(ana, 'today')
     })
     let invite
@@ -88,6 +90,7 @@ async function startSmall(u, area) {
       await signUp(rui)
       await see(rui, /linked with your partner/)
       await startSmall(rui, 'Health')
+      assert.equal(await tagsOf(rui), undefined)
     })
     await t('private stays private', async () => {
       await saved(ana); await saved(rui)
@@ -142,8 +145,10 @@ async function startSmall(u, area) {
       await see(ana, 'Your email, no password')
       await new Promise((r) => setTimeout(r, 1100))
       await fetch(`${MAIL}/api/v1/search?query=${encodeURIComponent(`to:${ana.email}`)}`, { method: 'DELETE' })
+      await go(ana, '/signin?utm_source=linkedin&utm_campaign=second')
       await signIn(ana)
       await see(ana, /You’re in the 1%/)
+      assert.equal(await tagsOf(ana), 'first')
     })
     await t('delete the account', async () => {
       await go(ana, '/settings')
