@@ -1,5 +1,5 @@
 -- Which post or link brought each new account. Run in the SQL editor.
--- Tag links like this: https://northlit.barrosbuilds.com/?utm_source=linkedin&utm_medium=post&utm_campaign=northlit-launch
+-- Tag links like this: https://northstep.barrosbuilds.com/?utm_source=linkedin&utm_medium=post&utm_campaign=northstep-launch
 -- "(no tags)" means a plain link, or someone who came back later without the tagged link.
 select coalesce(raw_user_meta_data->>'utm_source', '(no tags)') as source,
        coalesce(raw_user_meta_data->>'utm_medium', '') as medium,
